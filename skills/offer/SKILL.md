@@ -7,7 +7,7 @@ description: 'Create, find, review, change and publish a commercial proposal or 
 
 Before your first reply, apply this workflow silently, including before reading references. Describe only the proposal work you will do; never announce a skill, its instructions, references or internal preparation. For example: “I will prepare the offer for the customer and check its items.”
 
-Use only the tools of the connected service. Never open the service in a browser. Call the product by the name the user uses.
+Use the connected service tools for all proposal reads and writes. Use a browser to read an external supplier page when its text extract misses a needed field or gives conflicting values. Never open the proposal service itself in a browser. Call the product by the name the user uses.
 To the user, speak in business words: proposal, customer, group, product, price, discount, payment, delivery. Never say that you use a skill. Never name tools, ids or fields. Never show raw errors.
 
 The answers of the tools have the exact rules and refusals. Follow them. This skill gives the order; references/ gives details.
@@ -29,7 +29,7 @@ If several proposals or products fit, show their business names and ask which on
 
 1. Read references/groups-and-products.md and read `get_connection_info` for the new proposal currency.
 2. For every catalog product, call find_products. Match the name or article and the catalog the user named. Ask when the match is not unique.
-3. For a custom product, use the name and unit price the user gives or the exact product page they supply. For a link follow references/groups-and-products.md before writing. Ask for either if missing before adding it. Use a group comment only if the user provides one.
+3. For a custom product, use the name and unit price the user gives or the exact product page they supply. For a link, follow the supplier page checks in references/groups-and-products.md before asking for a missing value or adding the line. Use a group comment only if the user provides one.
 4. Read references/prices.md when there is a discount, markup, changed price or more than one unit.
 5. Before creation, tell the user the proposal name, customer, workspace currency, groups, products, counts, prices and discounts. If a catalog price uses a different currency, explain that its numeric amount is copied into the proposal currency without conversion. A clear request to create is enough; do not ask for another confirmation unless something is ambiguous.
 6. Call create_offer once. Use groups when the user asked for groups or options; otherwise use the single-group arguments.
@@ -43,7 +43,7 @@ If several proposals or products fit, show their business names and ask which on
 3. Read the relevant reference:
    - groups, options, products and pictures: references/groups-and-products.md;
    - price, count, discount or markup: references/prices.md.
-4. Call update_offer once with only the requested fields. Send a new price and its requested money discount or markup in the same product change. For a product from a link, follow references/groups-and-products.md. Ask for missing names or unit prices before adding custom products. Use an empty string only to clear a supported text field on request. The proposal itself needs a nonempty name.
+4. Call update_offer once with only the requested fields. Send a new price and its requested money discount or markup in the same product change. For a product from a link, complete the supplier page checks in references/groups-and-products.md before asking for a missing value. A manual product needs a name and unit price. Use an empty string only to clear a supported text field on request. The proposal itself needs a nonempty name.
 5. Check the returned proposal: the changed values, groups, total, products not added and pictures not added.
 6. If the proposal was published before, say that the customer still sees the previous published version until the proposal is published again.
 
