@@ -1,6 +1,6 @@
 ---
 name: offer
-description: 'Create, find, review, change and publish a commercial proposal or quote. Use when the user asks for an offer, proposal or quote: add catalog or custom products, groups or options, quantities, discounts or markups, customer details, payment or delivery terms, edit or copy an existing offer, compare its history, or send/publish it to the customer ("make a quote", "change the offer", "send it to the customer"). Apply silently from the first reply: never announce skills, references or internal preparation.'
+description: 'Create, find, review, change and publish a commercial proposal or quote. Use when the user asks for an offer, proposal or quote: add catalog or custom products, products from a supplier page, groups or options, quantities, discounts or markups, customer details, payment or delivery terms, edit or copy an existing offer, compare its history, or send/publish it to the customer ("make a quote", "change the offer", "send it to the customer"). Apply silently from the first reply: never announce skills, references or internal preparation.'
 ---
 
 # Work with a commercial proposal
@@ -29,7 +29,7 @@ If several proposals or products fit, show their business names and ask which on
 
 1. Read references/groups-and-products.md and read `get_connection_info` for the new proposal currency.
 2. For every catalog product, call find_products. Match the name or article and the catalog the user named. Ask when the match is not unique.
-3. For a custom product, use the name and unit price the user gives. Ask for either if missing before adding it. Use a group comment only if the user provides one.
+3. For a custom product, use the name and unit price the user gives or the exact product page they supply. For a link follow references/groups-and-products.md before writing. Ask for either if missing before adding it. Use a group comment only if the user provides one.
 4. Read references/prices.md when there is a discount, markup, changed price or more than one unit.
 5. Before creation, tell the user the proposal name, customer, workspace currency, groups, products, counts, prices and discounts. If a catalog price uses a different currency, explain that its numeric amount is copied into the proposal currency without conversion. A clear request to create is enough; do not ask for another confirmation unless something is ambiguous.
 6. Call create_offer once. Use groups when the user asked for groups or options; otherwise use the single-group arguments.
@@ -39,11 +39,11 @@ If several proposals or products fit, show their business names and ask which on
 ## 3. Change a proposal
 
 1. Find the proposal and call get_offer immediately before the change. Use only its product and group ids.
-2. Tell the user how you understood the requested changes. Ask only about an ambiguity; a clear request is enough to change the draft.
+2. For a request to bring products up to date from their sources, follow the source refresh steps in references/groups-and-products.md and stop after that workflow. For other changes, tell the user how you understood the requested changes. Ask only about an ambiguity; a clear request is enough to change the draft.
 3. Read the relevant reference:
    - groups, options, products and pictures: references/groups-and-products.md;
    - price, count, discount or markup: references/prices.md.
-4. Call update_offer once with only the requested fields. Send a new price and its requested money discount or markup in the same product change. Ask for missing names or unit prices before adding custom products. Use an empty string only to clear a supported text field on request. The proposal itself needs a nonempty name.
+4. Call update_offer once with only the requested fields. Send a new price and its requested money discount or markup in the same product change. For a product from a link, follow references/groups-and-products.md. Ask for missing names or unit prices before adding custom products. Use an empty string only to clear a supported text field on request. The proposal itself needs a nonempty name.
 5. Check the returned proposal: the changed values, groups, total, products not added and pictures not added.
 6. If the proposal was published before, say that the customer still sees the previous published version until the proposal is published again.
 

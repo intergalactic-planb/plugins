@@ -4,11 +4,17 @@
 
 - A catalog product keeps its catalog identity. Find it first; adding it to a proposal does not change the catalog.
 - When the same name or article exists in several catalogs, use the catalog named by the user. If none was named, ask which product they mean.
-- A custom product lives only in the proposal. Use the name and unit price the user gives. Ask for either if missing before adding the line.
+- A custom product lives only in the proposal. Use the name and unit price the user gives or that you verify on their product page. Ask for either if missing before adding the line.
 - A bad image link does not remove a product: report that the product was added without the picture.
 - A picture the user attached to the chat is added to a product with add_offer_product_image, only when the file is really attached. If the assistant has no attached file, ask for a link to the picture and use the link instead. Add to the product the user names, after reading the proposal.
 - To remove a picture, read the proposal first: the pictures of a product have ids there. Remove only the picture the user points at, by delete_offer_product_image, and say that it cannot be brought back. The order of pictures cannot be changed.
 - A failed product does not cancel the other products. Report every item in `notAdded` with its reason.
+
+## Add a product from a supplier page
+
+1. Read the page the user supplied. Identify the exact product or selected variant and its price per unit and currency. If the page cannot be read, the price is a range, only an accessory price is visible or the variant is unclear, ask for the missing detail before creating the line. If currencies differ, ask for the price to enter in the proposal currency.
+2. Include the original page address in `url`, with any variant parameters intact. Describe verified facts in plain text. Include only pictures of the selected product in `imageUrls`. Leave unavailable optional facts and pictures out. The user can also add a manual product without a source link.
+3. Add the custom product directly to the requested proposal group. The service checks the source on the new line before attaching pictures. If the source was not verified, read that line by its returned id and correct only what is missing using update_offer. Read back the exact source before reporting success. If there is no returned id and creation is uncertain, read the proposal; never recreate the line or identify it by name alone. Report any unresolved source and failed pictures; preserve pictures already attached.
 
 ## Groups
 
@@ -49,12 +55,13 @@
 - An empty name or comment clears it. Omit a field to preserve it.
 - Adding an image keeps existing images; it does not replace them.
 
-## Outdated products
+## Refresh products from their sources
 
-- `get_offer` marks a product with `status`: `OUTDATED` means its catalog product changed after it was added; `ORPHAN` means it is gone from the catalog; `INDEPENDENT` is a custom product. No status means no information, not "up to date".
-- To bring outdated products up to date, list them by name with their current price and ask for a clear yes: the catalog data overwrites their name, price and description, including changes made in the proposal. Then use `actualizeProducts` with those ids only.
-- A product that is `ORPHAN` or `INDEPENDENT` cannot be updated; say so. Do not update and change the same product in one call.
-- After the update, read the returned proposal and report the changed prices and the new total.
+1. Read the proposal. For a named line, use only that line; resolve identical names by group or variant. For the whole proposal, omit the selection. Call preview_offer_product_refresh without findings first.
+2. Follow the source assigned to each line. A live catalog product always uses its catalog. A line whose parent was removed, or a custom line, may have a supplier link. If the link is missing or the relationship is unknown, report the reason. Never substitute a website for a failed catalog read.
+3. Open only the supplier pages requested in the preview. Check the same model, variant, unit, price and currency. Return each exact source link and revision. Send only confirmed amounts and exact text corrections to facts that changed. Preserve manager wording and formatting. A rewrite by the supplier or an omitted detail is insufficient evidence. For a broken link, inaccessible page or wrong model report the reason. List individual uncertain fields too.
+4. Call the preview again with the same selection and the verified findings. Show all supported differences and skipped fields. Explain catalog resets can overwrite local edits; show any uncertain price effect, including both currencies if available. When nothing would change, report it and stop.
+5. Wait for explicit agreement to that itemized summary. On agreement call commit_offer_product_refresh once with the code. On changed terms or stale data make a new preview and obtain fresh agreement. Never replay a preview using update_offer. After a partial or uncertain outcome, read the proposal and report what is verified. Recheck remaining changes in a fresh preview. Publication is separate.
 
 ## Deleting
 
