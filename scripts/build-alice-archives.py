@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ("skills", "cloud")
 ARCHIVE_PREFIX = "quotalogic-yandex"
 ARCHIVE_NAME = re.compile(rf"{ARCHIVE_PREFIX}-(?:skills|cloud)-[0-9]+\.[0-9]+\.[0-9]+\.zip")
-ARCHIVE_LINK = re.compile(rf"\]\(\.\./\.\./\.\./yandex/{ARCHIVE_PREFIX}-(skills|cloud)-[^/)\s]+\.zip\)")
+ARCHIVE_LINK = re.compile(rf"\]\([^()\s]+/{ARCHIVE_PREFIX}-(skills|cloud)-[^/)\s]+\.zip\)")
+DOWNLOAD_BASE = "https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex"
 SKILL_HEADER = """---
 name: quotalogic
 description: Use for Quotalogic catalog imports from supplier files or links, manual catalog and product changes, currency conversion and exchange rates, and creating, editing or publishing quotes and proposals.
@@ -99,15 +100,16 @@ def build():
     if codex["version"] != claude["version"] or not all(ARCHIVE_NAME.fullmatch(name) for name in filenames.values()):
         raise SystemExit("Plugin manifests must have the same numeric patch version")
 
-    guides = {}
-    for locale in ("en", "ru"):
-        guide = ROOT / "docs" / "connect" / locale / "alice-act.md"
-        original = guide.read_text(encoding="utf-8")
+    pages = [ROOT / "docs" / "connect" / locale / "alice-act.md" for locale in ("en", "ru")]
+    pages.append(ROOT / "yandex" / "README.md")
+    updates = {}
+    for page in pages:
+        original = page.read_text(encoding="utf-8")
         if sorted(ARCHIVE_LINK.findall(original)) != sorted(PACKAGES):
-            raise SystemExit(f"Expected one link to each Alice archive in {guide}")
-        updated = ARCHIVE_LINK.sub(lambda link: f"](../../../yandex/{filenames[link[1]]})", original)
+            raise SystemExit(f"Expected one link to each Alice archive in {page}")
+        updated = ARCHIVE_LINK.sub(lambda link: f"]({DOWNLOAD_BASE}/{filenames[link[1]]})", original)
         if updated != original:
-            guides[guide] = updated
+            updates[page] = updated
 
     bundled_skills, original_skills = skill_files()
     packages = {"skills": bundled_skills, "cloud": cloud_files(codex, original_skills)}
@@ -125,8 +127,8 @@ def build():
         for filename in filenames.values():
             (Path(temporary) / filename).replace(directory / filename)
 
-    for guide, updated in guides.items():
-        guide.write_text(updated, encoding="utf-8")
+    for page, updated in updates.items():
+        page.write_text(updated, encoding="utf-8")
     for existing in directory.glob(f"{ARCHIVE_PREFIX}-*.zip"):
         if existing.name not in filenames.values() and ARCHIVE_NAME.fullmatch(existing.name):
             existing.unlink()
