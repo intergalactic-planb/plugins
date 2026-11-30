@@ -1,6 +1,6 @@
 # Claude chat
 
-[English](claude-chat.md) · [Русский](../ru/claude-chat.md) · [中文](../cn/claude-chat.md)
+[English](claude-chat.md) · [Русский](../ru/claude-chat.md)
 
 For the **Chat** tab of the Claude app. For the **Code** tab: [Claude app](claude-desktop.md).
 

@@ -1,0 +1,31 @@
+name: Alice skills archive
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check Alice skills archive
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build the versioned ZIP
+        run: python3 scripts/build-alice-skills.py
+      - name: Upload the ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          path: yandex/quotalogic-yandex-skills-*.zip
+          archive: false
+          if-no-files-found: error
+      - name: Check committed archive and guide links
+        run: |
+          changes=$(git status --porcelain --untracked-files=all -- yandex docs/connect/en/alice-act.md docs/connect/ru/alice-act.md)
+          if [[ -n "$changes" ]]; then
+            printf '%s\n' "$changes"
+            printf '%s\n' 'Run python3 scripts/build-alice-skills.py and commit the resulting archive and guide links.'
+            exit 1
+          fi

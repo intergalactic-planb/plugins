@@ -1,6 +1,6 @@
 # Приложение ChatGPT
 
-[English](../en/codex-desktop.md) · **Русский** · [中文](../cn/codex-desktop.md)
+[English](../en/codex-desktop.md) · **Русский**
 
 Для десктопного приложения ChatGPT: вкладки **Codex** и **ChatGPT**. Для терминала: [Codex в терминале](codex-terminal.md).
 

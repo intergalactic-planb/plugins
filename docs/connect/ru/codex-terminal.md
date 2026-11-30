@@ -1,6 +1,6 @@
 # Codex в терминале
 
-[English](../en/codex-terminal.md) · **Русский** · [中文](../cn/codex-terminal.md)
+[English](../en/codex-terminal.md) · **Русский**
 
 Для `codex` в терминале. Для приложения ChatGPT: [Приложение ChatGPT](codex-desktop.md).
 

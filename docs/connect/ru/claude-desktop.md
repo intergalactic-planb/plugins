@@ -1,6 +1,6 @@
 # Приложение Claude
 
-[English](../en/claude-desktop.md) · **Русский** · [中文](../cn/claude-desktop.md)
+[English](../en/claude-desktop.md) · **Русский**
 
 Для `claude` в терминале: [Claude в терминале](claude-terminal.md).
 

@@ -1,6 +1,6 @@
 # Codex in a terminal
 
-[English](codex-terminal.md) · [Русский](../ru/codex-terminal.md) · [中文](../cn/codex-terminal.md)
+[English](codex-terminal.md) · [Русский](../ru/codex-terminal.md)
 
 For `codex` in a terminal. For the ChatGPT app: [ChatGPT app](codex-desktop.md).
 

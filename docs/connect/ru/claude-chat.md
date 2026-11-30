@@ -1,6 +1,6 @@
 # Чат Claude
 
-[English](../en/claude-chat.md) · **Русский** · [中文](../cn/claude-chat.md)
+[English](../en/claude-chat.md) · **Русский**
 
 Для вкладки **Chat** приложения Claude. Для вкладки **Code**: [Приложение Claude](claude-desktop.md).
 

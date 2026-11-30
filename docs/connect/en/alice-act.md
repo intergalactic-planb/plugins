@@ -1,13 +1,13 @@
 # Connect Quotalogic to Alice AI
 
-**English** · [Русский](../ru/alice-act.md) · [中文](../cn/alice-act.md)
+**English** · [Русский](../ru/alice-act.md)
 
 Sign in to Quotalogic with access to a staging workspace. The workspace owner or an admin turns on **Разрешить подключать агентов** (**Allow connecting agents**) under **Агенты и доступ** (**Agents and access**).
 
 | Alice version | What you need | How to connect Quotalogic |
 | --- | --- | --- |
-| [Personal Alice AI](#personal-alice-ai) | **Действуй!** with the **Алиса Плюс** add-on. | A personal MCP plugin with a Client ID and separate skill ZIPs. |
-| [Alice AI for Business in Yandex 360](#alice-ai-for-business-in-yandex-360) | Yandex 360 admin permission to create plugins and skills. | In **Задачи**, create a personal MCP plugin with a Client ID and upload the skills as separate ZIPs. |
+| [Personal Alice AI](#personal-alice-ai) | **Действуй!** with the **Алиса Плюс** add-on. | A personal MCP plugin with a Client ID and one ZIP with all the skills. |
+| [Alice AI for Business in Yandex 360](#alice-ai-for-business-in-yandex-360) | Yandex 360 admin permission to create plugins and skills. | In **Задачи**, create a personal MCP plugin with a Client ID and upload one ZIP with all the skills. |
 | [Alice AI Pro for Business in Yandex Cloud](#alice-ai-pro-for-business-in-yandex-cloud) | Yandex Cloud admin access and a workplace with a subscription for the employee. | Upload one ZIP with MCP and skills to **Плагины организации** and add it to the profile. |
 
 ## Personal Alice AI
@@ -15,7 +15,7 @@ Sign in to Quotalogic with access to a staging workspace. The workspace owner or
 1. Open [Alice AI](https://alice.yandex.ru/) and switch to **Действуй!**. This mode requires the **Алиса Плюс** add-on.
 2. If you see **Получить ранний доступ**, click it and review the permissions Yandex requests for Mail, Disk and Calendar before confirming. [Yandex help](https://alice.yandex.ru/support/ru/assistant/chat/agent-act)
 
-Then follow the [personal setup steps](#personal-mcp-plugin-and-separate-skills).
+Then follow the [personal setup steps](#personal-mcp-plugin-and-skills-zip).
 
 ## Alice AI for Business in Yandex 360
 
@@ -27,7 +27,7 @@ Then follow the [personal setup steps](#personal-mcp-plugin-and-separate-skills)
 ### Yandex 360 employee
 
 1. Open [Alice AI](https://alice.yandex.ru/), select the organization space and switch to **Задачи**.
-2. Then follow the [personal setup steps](#personal-mcp-plugin-and-separate-skills).
+2. Then follow the [personal setup steps](#personal-mcp-plugin-and-skills-zip).
 
 > **Keep the plugin personal in Alice AI for Business.** Each employee creates their own plugin, gets a separate Client ID and signs in to Quotalogic. If a shared plugin uses the creator's connection, colleagues' requests run under the creator's account and permissions in the workspace they approved.
 
@@ -59,7 +59,7 @@ skills/
 assets/quotalogic-icon.png
 ```
 
-## Personal MCP plugin and separate skills
+## Personal MCP plugin and skills ZIP
 
 ### 1. Get a Client ID in Quotalogic
 
@@ -107,9 +107,8 @@ assets/quotalogic-icon.png
 
 ### 4. Upload skills
 
-1. Download the [Quotalogic repository](https://github.com/intergalactic-planb/plugins) using **Code → Download ZIP** and extract it.
-2. Choose the skill you need in `skills/`. ZIP the skill's folder with its `SKILL.md` and the other files it contains. Repeat for each skill you need.
-3. In Alice, open **Плагины → Навыки**, click **+**, and upload the skill ZIP.
+1. Download the [ZIP with all Quotalogic skills](../../../yandex/quotalogic-yandex-skills-0.5.70.zip).
+2. In Alice, open **Плагины → Навыки**, click **+**, and upload the ZIP as is.
 
 ### Client IDs and signing in again
 

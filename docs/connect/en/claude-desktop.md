@@ -1,6 +1,6 @@
 # Claude app
 
-[English](claude-desktop.md) · [Русский](../ru/claude-desktop.md) · [中文](../cn/claude-desktop.md)
+[English](claude-desktop.md) · [Русский](../ru/claude-desktop.md)
 
 For `claude` in a terminal: [Claude in a terminal](claude-terminal.md).
 

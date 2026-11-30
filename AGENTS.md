@@ -16,16 +16,20 @@ Any change to this repository, however small (a skill, a reference, `.mcp.json`,
    grep -h '"version"' .claude-plugin/plugin.json .codex-plugin/plugin.json
    ```
 
-   Both lines must be identical. No other file holds a version; do not add one.
+   Both lines must be identical. Use only these manifests as version sources.
 
-## Install guides in three languages
+## Install guides in two languages
 
-`docs/connect/` holds the guides for customers in three languages, one folder each: `en`, `ru`, `cn` (Simplified Chinese), with the same files and the same sections in the same order. Guides are for customers: short steps, no reasoning, no notes about what was or was not tested. Customers install only from this GitHub repository; the guides offer no other way.
+`docs/connect/` holds the guides for customers in English and Russian, in the `en` and `ru` folders, with the same files and the same sections in the same order. Guides are for customers: short steps, no reasoning, no notes about what was or was not tested. Customers install only from this GitHub repository; the guides offer no other way.
 
-- A change to a guide in one language is made in the other two in the same change: same steps, commands, warnings, tables and links. Never leave one language ahead of the others.
-- A new guide is added in all three folders, and listed in the table in `README.md` and in the language line at the top of each guide.
+- A change to a guide in one language is made in the other in the same change: same steps, commands, warnings, tables and links. Never leave one language ahead of the others.
+- A new guide is added in both folders, and listed in the table in `README.md` and in the language line at the top of each guide.
 - Commands, file names, menu names of the apps and code blocks stay the same in all languages; only the prose is translated.
 - Keep links between guides working: a link to a heading uses that heading's anchor in the same language.
+
+## Alice skills archive
+
+After bumping the version or changing a skill, run `python3 scripts/build-alice-skills.py` and commit the resulting changes to `yandex/` and the two Alice guides. The script generates the ZIP from `skills/` and updates the download links to match the version in the manifests. The pull request workflow rebuilds the ZIP and checks for differences.
 
 ## Naming
 
@@ -50,7 +54,7 @@ The command must print nothing.
 ## Before you finish
 
 1. Version bumped and identical in both manifests.
-2. If a guide changed: the same change in `en`, `ru` and `cn`.
+2. If a guide changed, make the same change in `en` and `ru`.
 3. No Cyrillic outside `docs/connect/`.
 4. No mention of Quotcat.
 5. `claude plugin validate .` passes (warnings about author and icon are known).
