@@ -1,4 +1,4 @@
-name: Alice skills archive
+name: Alice archives
 
 on: pull_request
 
@@ -13,19 +13,25 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Build the versioned ZIP
-        run: python3 scripts/build-alice-skills.py
-      - name: Upload the ZIP
+      - name: Build the versioned ZIPs
+        run: python3 scripts/build-alice-archives.py
+      - name: Upload the skills ZIP
         uses: actions/upload-artifact@v7
         with:
           path: yandex/quotalogic-yandex-skills-*.zip
           archive: false
           if-no-files-found: error
-      - name: Check committed archive and guide links
+      - name: Upload the Yandex Cloud ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          path: yandex/quotalogic-yandex-cloud-*.zip
+          archive: false
+          if-no-files-found: error
+      - name: Check committed archives and guide links
         run: |
           changes=$(git status --porcelain --untracked-files=all -- yandex docs/connect/en/alice-act.md docs/connect/ru/alice-act.md)
           if [[ -n "$changes" ]]; then
             printf '%s\n' "$changes"
-            printf '%s\n' 'Run python3 scripts/build-alice-skills.py and commit the resulting archive and guide links.'
+            printf '%s\n' 'Run python3 scripts/build-alice-archives.py and commit the resulting archives and guide links.'
             exit 1
           fi

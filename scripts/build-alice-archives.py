@@ -1,4 +1,4 @@
-"""Build the versioned Quotalogic skills ZIP for Alice."""
+"""Build the versioned Quotalogic ZIPs for Alice."""
 
 import json
 import re
@@ -7,8 +7,10 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE_NAME = re.compile(r"quotalogic-yandex-skills-[0-9]+\.[0-9]+\.[0-9]+\.zip")
-ARCHIVE_LINK = re.compile(r"\]\(\.\./\.\./\.\./yandex/[^/)\s]+\.zip\)")
+PACKAGES = ("skills", "cloud")
+ARCHIVE_PREFIX = "quotalogic-yandex"
+ARCHIVE_NAME = re.compile(rf"{ARCHIVE_PREFIX}-(?:skills|cloud)-[0-9]+\.[0-9]+\.[0-9]+\.zip")
+ARCHIVE_LINK = re.compile(rf"\]\(\.\./\.\./\.\./yandex/{ARCHIVE_PREFIX}-(skills|cloud)-[^/)\s]+\.zip\)")
 SKILL_HEADER = """---
 name: quotalogic
 description: Use for Quotalogic catalog imports from supplier files or links, manual catalog and product changes, currency conversion and exchange rates, and creating, editing or publishing quotes and proposals.
@@ -22,13 +24,16 @@ Use the connected Quotalogic plugin. If it is unavailable, ask the user to conne
 
 def skill_files():
     files = {}
+    originals = {}
     sections = []
     routes = {}
     for manifest in sorted((ROOT / "skills").glob("*/SKILL.md")):
         folder = manifest.parent
         if folder.is_symlink() or manifest.is_symlink():
             raise SystemExit(f"Skill files must not be symlinks: {manifest}")
-        source = manifest.read_text(encoding="utf-8")
+        original = manifest.read_bytes()
+        originals[manifest.relative_to(ROOT).as_posix()] = original
+        source = original.decode("utf-8")
         _, separator, body = source.partition("\n---\n")
         body = body.strip()
         if not source.startswith("---\n") or not separator or not body.startswith("# "):
@@ -54,6 +59,7 @@ def skill_files():
             if reference.is_file():
                 entry = f"quotalogic/{reference_prefix}{relative.as_posix()}"
                 data = reference.read_bytes()
+                originals[reference.relative_to(ROOT).as_posix()] = data
                 if reference.suffix == ".md":
                     data = data.replace(b"references/", reference_prefix.encode())
                 files[entry] = data
@@ -63,48 +69,69 @@ def skill_files():
     links = "\n".join(f"- [{title}](#{anchor})" for anchor, title in routes.items())
     sections = [SKILL_HEADER.rstrip(), links, *sections]
     files["quotalogic/SKILL.md"] = ("\n\n".join(sections) + "\n").encode()
-    return files
+    return files, originals
+
+
+def cloud_files(manifest, skills):
+    icon = "assets/quotalogic-icon.png"
+    manifest.pop("skills", None)
+    manifest["interface"].update(
+        displayName="Quotalogic Staging",
+        logo=icon,
+        composerIcon=icon,
+    )
+    connector = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["quotalogic"]
+    mcp = {"mcpServers": {"quotalogic": {"type": connector["type"], "url": connector["url"]}}}
+    return {
+        **skills,
+        ".codex-plugin/plugin.json": (json.dumps(manifest, indent=2) + "\n").encode(),
+        ".mcp.json": (json.dumps(mcp, indent=2) + "\n").encode(),
+        icon: (ROOT / "yandex" / icon).read_bytes(),
+    }
 
 
 def build():
-    versions = [
-        json.loads((ROOT / directory / "plugin.json").read_text(encoding="utf-8"))["version"]
+    codex, claude = (
+        json.loads((ROOT / directory / "plugin.json").read_text(encoding="utf-8"))
         for directory in (".codex-plugin", ".claude-plugin")
-    ]
-    filename = f"quotalogic-yandex-skills-{versions[0]}.zip"
-    if versions[0] != versions[1] or not ARCHIVE_NAME.fullmatch(filename):
+    )
+    filenames = {package: f"{ARCHIVE_PREFIX}-{package}-{codex['version']}.zip" for package in PACKAGES}
+    if codex["version"] != claude["version"] or not all(ARCHIVE_NAME.fullmatch(name) for name in filenames.values()):
         raise SystemExit("Plugin manifests must have the same numeric patch version")
 
     guides = {}
     for locale in ("en", "ru"):
         guide = ROOT / "docs" / "connect" / locale / "alice-act.md"
         original = guide.read_text(encoding="utf-8")
-        updated, matches = ARCHIVE_LINK.subn(f"](../../../yandex/{filename})", original)
-        if matches != 1:
-            raise SystemExit(f"Expected one Alice skills archive link in {guide}")
+        if sorted(ARCHIVE_LINK.findall(original)) != sorted(PACKAGES):
+            raise SystemExit(f"Expected one link to each Alice archive in {guide}")
+        updated = ARCHIVE_LINK.sub(lambda link: f"](../../../yandex/{filenames[link[1]]})", original)
         if updated != original:
             guides[guide] = updated
 
-    files = skill_files()
+    bundled_skills, original_skills = skill_files()
+    packages = {"skills": bundled_skills, "cloud": cloud_files(codex, original_skills)}
     directory = ROOT / "yandex"
     directory.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=directory) as temporary:
-        archive_path = Path(temporary) / filename
-        with ZipFile(archive_path, "w") as archive:
-            # Fixed timestamps and stored entries keep the ZIP identical on macOS and Linux.
-            for name, data in sorted(files.items()):
-                entry = ZipInfo(name)
-                entry.create_system = 3
-                entry.external_attr = 0o100644 << 16
-                archive.writestr(entry, data)
-        archive_path.replace(directory / filename)
+        for package, files in packages.items():
+            with ZipFile(Path(temporary) / filenames[package], "w") as archive:
+                # Fixed timestamps and stored entries keep the ZIP identical on macOS and Linux.
+                for name, data in sorted(files.items()):
+                    entry = ZipInfo(name)
+                    entry.create_system = 3
+                    entry.external_attr = 0o100644 << 16
+                    archive.writestr(entry, data)
+        for filename in filenames.values():
+            (Path(temporary) / filename).replace(directory / filename)
 
     for guide, updated in guides.items():
         guide.write_text(updated, encoding="utf-8")
-    for existing in directory.glob("quotalogic-yandex-skills-*.zip"):
-        if existing.name != filename and ARCHIVE_NAME.fullmatch(existing.name):
+    for existing in directory.glob(f"{ARCHIVE_PREFIX}-*.zip"):
+        if existing.name not in filenames.values() and ARCHIVE_NAME.fullmatch(existing.name):
             existing.unlink()
-    print(f"yandex/{filename}")
+    for filename in filenames.values():
+        print(f"yandex/{filename}")
 
 
 if __name__ == "__main__":

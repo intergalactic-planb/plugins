@@ -35,7 +35,7 @@ Then follow the [personal setup steps](#personal-mcp-plugin-and-skills-zip).
 
 ### Yandex Cloud admin
 
-1. Prepare the [ZIP with MCP and skills](#prepare-the-zip-for-yandex-cloud).
+1. Download the [ready-to-upload Yandex Cloud plugin ZIP](../../../yandex/quotalogic-yandex-cloud-0.5.71.zip). It contains MCP and all Quotalogic skills.
 2. With the `ai.workProfiles.admin` role, open [Management in Yandex Cloud](https://aistudio.yandex.ru/manage). In **Плагины организации → Добавить плагин**, enter **Quotalogic Staging**, select the ZIP, and click **Добавить**.
 3. In **Профили**, open the profile you want to use. Add the package under **Плагины → Плагины организации**, then save the profile.
 4. With the `admin` role, in **Рабочие места**, issue the employee a workplace with this profile or assign the profile to an existing workplace. The employee needs an **Алиса AI Про для бизнеса** subscription and a workplace to use the plugin. [Workplaces](https://aistudio.yandex.ru/ru/docs/ai-studio/manage/operations/manage-runtimes)
@@ -45,19 +45,6 @@ Then follow the [personal setup steps](#personal-mcp-plugin-and-skills-zip).
 1. Open [Alice AI Pro for Business](https://aistudio.yandex.ru/agents) with your organization account and select the workplace with the assigned profile.
 2. In the plugin catalog, open **Quotalogic Staging**. If Alice asks you to connect Quotalogic, sign in with your Quotalogic account, check the staging workspace, and approve access.
 3. Ask Alice to show the catalogs using **Quotalogic Staging** and check that the response lists catalogs from the selected workspace.
-
-### Prepare the ZIP for Yandex Cloud
-
-1. Download the [Quotalogic repository](https://github.com/intergalactic-planb/plugins) using **Code → Download ZIP** and extract it.
-2. Put a square PNG plugin icon at `assets/quotalogic-icon.png`. In `.codex-plugin/plugin.json`, keep the name and description, remove the `skills` field, and set `interface.logo` and `interface.composerIcon` to `assets/quotalogic-icon.png`.
-3. Create a ZIP with this structure at its root. The maximum file size is 64 MB. [Yandex archive format](https://aistudio.yandex.ru/ru/docs/ai-studio/manage/operations/add-organization-plugin)
-
-```text
-.codex-plugin/plugin.json
-.mcp.json
-skills/
-assets/quotalogic-icon.png
-```
 
 ## Personal MCP plugin and skills ZIP
 
@@ -87,7 +74,7 @@ assets/quotalogic-icon.png
    | --- | --- |
    | **Протокол подключения** | `Streamable HTTP` |
    | **Способ авторизации** | **OAuth** |
-   | **Авторизация OAuth-клиента** | **Без аутентификации** |
+   | **Авторизация OAuth-клиента** | **Без аутентификации** (no client secret) |
    | **Идентификатор клиента (Client ID)** | The Client ID you copied from Quotalogic |
    | **URL авторизации** | `https://mcp-staging.quotalogic.io/authorize` |
    | **URL получения токена** | `https://mcp-staging.quotalogic.io/token` |
@@ -95,20 +82,23 @@ assets/quotalogic-icon.png
 
 4. Check that the callback URL is `https://alice.yandex.ru/plugins/oauth/callback`, then click **Создать**.
 
-### 3. Connect and check the plugin
+### 3. Sign in to Quotalogic
 
 1. In the plugin card, click **Подключить**, review the permissions and confirm the connection.
 
    If Alice shows **Попробуйте войти через Яндекс Браузер**, click **Продолжить как обычно**.
 
 2. Sign in to Quotalogic, check that the consent page shows the staging workspace and click **Разрешить**.
-3. When the Alice plugin card shows **Приложение подключено**, click **Попробовать** and ask “Show my catalogs using Quotalogic Staging.” Alice should return the selected workspace's catalogs. Open **Работала** to see the plugin call.
-4. In Quotalogic, check **Агенты и доступ → Мои подключения** (**My connections**) for **Алиса AI** (**Alice AI**).
+3. Wait for the Alice plugin card to show **Приложение подключено**. In Quotalogic, check **Агенты и доступ → Мои подключения** (**My connections**) for **Алиса AI** (**Alice AI**).
 
 ### 4. Upload skills
 
-1. Download the [ZIP with all Quotalogic skills](../../../yandex/quotalogic-yandex-skills-0.5.70.zip).
-2. In Alice, open **Плагины → Навыки**, click **+**, and upload the ZIP as is.
+1. Download the [ZIP with all Quotalogic skills](../../../yandex/quotalogic-yandex-skills-0.5.71.zip).
+2. In Alice, open **Плагины → Навыки**, click **+**, and upload the ZIP as is. The list will show one Quotalogic skill with all workflows.
+
+### 5. Check the connection
+
+In the Quotalogic plugin card, click **Попробовать** and ask “Show my catalogs using Quotalogic Staging.” Compare the response with the selected workspace's catalogs. Open **Работала** to see the plugin call.
 
 ### Client IDs and signing in again
 

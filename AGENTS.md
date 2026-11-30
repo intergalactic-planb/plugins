@@ -27,9 +27,9 @@ Any change to this repository, however small (a skill, a reference, `.mcp.json`,
 - Commands, file names, menu names of the apps and code blocks stay the same in all languages; only the prose is translated.
 - Keep links between guides working: a link to a heading uses that heading's anchor in the same language.
 
-## Alice skills archive
+## Alice archives
 
-After bumping the version or changing a skill, run `python3 scripts/build-alice-skills.py` and commit the resulting changes to `yandex/` and the two Alice guides. The script generates the ZIP from `skills/` and updates the download links to match the version in the manifests. The pull request workflow rebuilds the ZIP and checks for differences.
+After bumping the version or changing a skill, run `python3 scripts/build-alice-archives.py` and commit the resulting changes to `yandex/` and the two Alice guides. The script creates the standalone skills ZIP and the Yandex Cloud plugin ZIP from `skills/` and updates the download links. The pull request workflow rebuilds both ZIPs and checks for differences.
 
 ## Naming
 
