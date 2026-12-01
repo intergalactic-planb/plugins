@@ -39,7 +39,7 @@ If several proposals or products fit, show their business names and ask which on
 ## 3. Change a proposal
 
 1. Find the proposal and call get_offer immediately before the change. Use only its product and group ids.
-2. For a request to bring products up to date from their sources, follow the source refresh steps in references/groups-and-products.md and stop after that workflow. For other changes, tell the user how you understood the requested changes. Ask only about an ambiguity; a clear request is enough to change the draft.
+2. For a request to bring products up to date from their sources, follow the source refresh steps in references/groups-and-products.md, including the publication offer after a verified refresh. For other changes, tell the user how you understood the requested changes. Ask only about an ambiguity; a clear request is enough to change the draft.
 3. Read the relevant reference:
    - groups, options, products and pictures: references/groups-and-products.md;
    - price, count, discount or markup: references/prices.md.
