@@ -35,7 +35,7 @@
 
 ### Администратор Yandex Cloud
 
-1. Скачайте [готовый ZIP с плагином для Yandex Cloud](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-cloud-0.5.79.zip). В архиве MCP и все навыки Quotalogic.
+1. Скачайте [готовый ZIP с плагином для Yandex Cloud](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-cloud-0.5.82.zip). В архиве MCP и все навыки Quotalogic.
 2. С ролью `ai.workProfiles.admin` откройте [Управление в Yandex Cloud](https://aistudio.yandex.ru/manage). В разделе **Плагины организации → Добавить плагин** укажите название **Quotalogic Staging**, выберите ZIP и нажмите **Добавить**.
 3. В разделе **Профили** откройте нужный профиль. Добавьте пакет в блоке **Плагины → Плагины организации** и сохраните профиль.
 4. С ролью `admin` в разделе **Рабочие места** выдайте сотруднику место с этим профилем или назначьте профиль уже выданному месту. Для работы сотруднику нужны подписка **Алиса AI Про для бизнеса** и рабочее место. [Рабочие места](https://aistudio.yandex.ru/ru/docs/ai-studio/manage/operations/manage-runtimes)
@@ -93,7 +93,7 @@
 
 ### 4. Загрузите навыки
 
-1. Скачайте [ZIP со всеми навыками Quotalogic](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.79.zip).
+1. Скачайте [ZIP со всеми навыками Quotalogic](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.82.zip).
 2. В Алисе откройте **Плагины → Навыки**, нажмите **+** и загрузите ZIP целиком. В списке появится один навык Quotalogic со всеми сценариями.
 
 ### 5. Проверьте подключение
