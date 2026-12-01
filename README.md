@@ -81,3 +81,21 @@ Or turn on auto-update in Claude: `/plugin` → **Marketplaces** → `quotalogic
 Then ask the agent in your words, for example "make a catalog from this price list", "update the prices in my catalog from this file" or "make and send a proposal for this customer".
 
 The GitHub marketplace is a repository distribution channel for Codex and managed ChatGPT workspaces. It does not publish the plugin to the universal ChatGPT and Codex directory.
+
+## Release shared skills to both products
+
+**1. Publish and test on staging.** Make shared skill and reference changes under `skills/` in this repository. Bump the patch version in both plugin manifests, run `python3 scripts/build-alice-archives.py`, and include the updated archives and guide links in the staging PR. Run `bun test src/routes/plugin-skills.test.ts` from the Hugin checkout. Merge the staging PR into `main`, wait for **Publish staging plugin release** to succeed, and test the changed scenarios on staging.
+
+**2. Choose the release to promote.** Once the team is ready, open the [staging releases](https://github.com/intergalactic-planb/plugins/releases) and copy the tag you tested. From the root of this staging repository, run the following command with that tag. The example uses `v0.5.79`.
+
+```sh
+python3 scripts/promote-skills.py v0.5.79
+```
+
+The command requires Python 3.9 or later, Git with a configured commit identity, and GitHub CLI signed in with read access to staging and permission to push branches and open PRs in both product repositories. Check the active account with `gh auth status`. Before the first promotion, make sure both product release workflows are on their respective `main` branches.
+
+**3. Review the two release PRs.** Open the URLs printed by the command. In each PR, verify the staging tag and commit in `.github/staging-release`, the shared `skills/` changes, and the next patch version in both product manifests. Each product keeps its own version, MCP endpoint and branding. Only the product that ships the Alice integration rebuilds its two ZIP archives.
+
+**4. Merge and verify each product independently.** Merge its PR when ready. In that repository, open **Actions → Publish plugin release**, then **Releases**. Check that the published tag matches the product manifest version and, for the Alice distribution, that both ZIPs appear under **Assets**.
+
+If the command stops after opening one PR, rerun it with the same staging tag. It reuses an existing release PR and skips a product that already merged that revision. If publication fails after a merge, open the failed workflow run in that product repository and rerun the job.

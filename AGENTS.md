@@ -1,6 +1,22 @@
 # Repository instructions
 
-The `quotalogic` plugin for Claude, Codex and ChatGPT: skills in `skills/`, the server connection in `.mcp.json`, install guides in `docs/connect/`. The server and the rules for writing skills live in the `mcp` repository (cloned next to this one as `../mcp`, see its `AGENTS.md`, section "Agent skills").
+The `quotalogic` plugin for Claude, Codex and ChatGPT: skills in `skills/`, the server connection in `.mcp.json`, install guides in `docs/connect/`. The server and the rules for writing skills live in the `hugin` repository (locally `../../../hugin`, see its `AGENTS.md`, section "Agent skills").
+
+## Staging releases and manual promotion
+
+Develop all shared skills and references in `intergalactic-planb/plugins` (local checkout `hugin-plugins/staging/plugins`), including changes required by Hugin. Additions, edits, renames and deletions under `skills/` go to staging first. Test them with Hugin there. Each staging version has its own release.
+
+When the team chooses a published staging tag for distribution, run `python3 scripts/promote-skills.py <staging-tag>` from the staging checkout. This opens a release PR in each product repository with the tagged skills and references. Review and merge each PR to publish that product's release. Product versions advance from their own manifests. Brand settings, locales, MCP endpoints and packaging stay in their respective repositories.
+
+The command needs Python 3.9+, Git with a commit identity, and GitHub CLI signed in with read access to staging and branch/PR write access to both products. Install the product release workflows before the first promotion. A push to staging main releases the version in the manifests. For example, to promote the reviewed staging release:
+
+```sh
+python3 scripts/promote-skills.py v0.5.79
+```
+
+The command uses temporary clones, records the staging tag and commit in each PR, and prints the PR URLs. Retry the same command after a partial run to resume it. Merge the PRs after review. If a product release job fails after merge, rerun it in that product's Actions. For a product-specific release, run its release workflow manually on main after the version bump.
+
+Among the two product repositories, only `quotcatapp/plugins` ships Yandex and Alice content. Its release PR rebuilds its own archives. Keep integration-specific files outside the shared skills tree.
 
 ## Every change bumps the version
 
@@ -33,10 +49,10 @@ After bumping the version or changing a skill, run `python3 scripts/build-alice-
 
 ## Naming
 
-The product is called Quotalogic everywhere in this repository. Never mention Quotcat (as a name, a server name like `quotcat`, or a note that the two are the same) in any file or language. Where a guide needs the name of a connection the user added by hand, use a placeholder (`<name>`) and tell the user where to read it (`codex mcp list`). Check before you finish:
+The product is called Quotalogic everywhere in this repository. Never mention Quotcat (as a name, a server name like `quotcat`, or a note that the two are the same) in customer-facing content. The promotion script uses the destination repository slug and validates shared skills. Where a guide needs the name of a connection the user added by hand, use a placeholder (`<name>`) and tell the user where to read it (`codex mcp list`). Check before you finish:
 
 ```bash
-grep -rni quotcat --exclude-dir=.git --exclude=AGENTS.md .
+grep -rni quotcat --exclude-dir=.git --exclude=AGENTS.md --exclude=promote-skills.py .
 ```
 
 The command must print nothing.
@@ -56,6 +72,6 @@ The command must print nothing.
 1. Version bumped and identical in both manifests.
 2. If a guide changed, make the same change in `en` and `ru`.
 3. No Cyrillic outside `docs/connect/`.
-4. No mention of Quotcat.
+4. Check product naming as described above.
 5. `claude plugin validate .` passes (warnings about author and icon are known).
-6. If `../mcp` is cloned: run `bun test` there; it checks that every tool named in the skills exists on the server.
+6. If `../../../hugin` is cloned: run `bun test` there; it checks that every tool named in the skills exists on the server.

@@ -1,0 +1,50 @@
+name: Publish staging plugin release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.claude-plugin/plugin.json'
+      - '.codex-plugin/plugin.json'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    concurrency: release-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify Alice archives
+        run: |
+          python3 scripts/build-alice-archives.py
+          test -z "$(git status --porcelain -- yandex docs/connect)"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version | select(type == "string")' .codex-plugin/plugin.json)
+          [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          jq -e --arg version "$version" '.version == $version' .claude-plugin/plugin.json >/dev/null
+          tag="v$version"
+          if release=$(gh release view "$tag" --json isDraft,targetCommitish); then
+            if jq -e '.isDraft == false' <<<"$release" >/dev/null; then
+              released_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+              if [[ "$released_sha" != "$GITHUB_SHA" ]]; then
+                echo "$tag already belongs to $released_sha; bump the version before releasing" >&2
+                exit 1
+              fi
+              echo "$tag is already published"
+              exit 0
+            fi
+            jq -e --arg sha "$GITHUB_SHA" '.targetCommitish == $sha' <<<"$release" >/dev/null
+          else
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Staging Plugin $tag" --generate-notes
+          fi
+          gh release upload "$tag" "yandex/quotalogic-yandex-skills-$version.zip" "yandex/quotalogic-yandex-cloud-$version.zip" --clobber
+          gh release edit "$tag" --draft=false
