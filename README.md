@@ -94,7 +94,7 @@ python3 scripts/promote-skills.py v0.5.79
 
 The command requires Python 3.9 or later, Git with a configured commit identity, and GitHub CLI signed in with read access to staging and permission to push branches and open PRs in both product repositories. Check the active account with `gh auth status`. Before the first promotion, make sure both product release workflows are on their respective `main` branches.
 
-**3. Review the two release PRs.** Open the URLs printed by the command. In each PR, verify the staging tag and commit in `.github/staging-release`, the shared `skills/` changes, and the next patch version in both product manifests. Each product keeps its own version, MCP endpoint and branding. Only the product that ships the Alice integration rebuilds its two ZIP archives.
+**3. Review the two release PRs.** Open the URLs printed by the command. In each PR, verify the staging tag and commit in `.github/staging-release`, the shared `skills/` changes, and the selected staging version in both product manifests. Products can skip staging versions and go straight to the chosen tag. A product already on that version with identical skills needs no PR. Each product keeps its own MCP endpoint and branding. Only the product that ships the Alice integration rebuilds its two ZIP archives.
 
 **4. Merge and verify each product independently.** Merge its PR when ready. In that repository, open **Actions → Publish plugin release**, then **Releases**. Check that the published tag matches the product manifest version and, for the Alice distribution, that both ZIPs appear under **Assets**.
 

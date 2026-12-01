@@ -43,9 +43,13 @@ def prepare(repo, directory, source, tag, sha):
     run("gh", "repo", "clone", repo, str(checkout), "--", "--branch", "main")
     marker = checkout / MARKER
     stamp = f"{tag} {sha}"
+    current = version(checkout)
+    new_version = tag[1:]
+    if tuple(map(int, current.split("."))) > tuple(map(int, new_version.split("."))):
+        raise ValueError(f"{repo}: {tag} is older than product version {current}")
     if marker.is_file():
         previous_tag, previous_sha = marker.read_text().split()
-        if previous_tag == tag and previous_sha == sha:
+        if previous_tag == tag and previous_sha == sha and current == new_version:
             print(f"{repo}: already promoted {tag}")
             return
         if not VERSION.fullmatch(previous_tag.removeprefix("v")) or (
@@ -53,17 +57,26 @@ def prepare(repo, directory, source, tag, sha):
         ):
             raise ValueError(f"{repo}: cannot promote {tag} over {previous_tag}")
 
+    if current == new_version:
+        if run("git", "rev-parse", "HEAD:skills", cwd=checkout) != run(
+            "git", "rev-parse", "HEAD:skills", cwd=source
+        ):
+            raise ValueError(f"{repo}: different skills already use {tag}; publish a newer staging release")
+        print(f"{repo}: already at {tag} with matching skills")
+        return
+
     branch = f"promote/staging-{tag}"
     remote_ref = f"refs/remotes/origin/{branch}"
     if run("git", "for-each-ref", "--format=%(refname)", remote_ref, cwd=checkout):
         # A previous invocation may have pushed the branch before creating its PR.
         if run("git", "show", f"{remote_ref}:{MARKER}", cwd=checkout) != stamp:
             raise ValueError(f"{repo}: existing branch has a different staging revision")
+        for manifest in MANIFESTS:
+            branch_manifest = json.loads(run("git", "show", f"{remote_ref}:{manifest}", cwd=checkout))
+            if branch_manifest["version"] != new_version:
+                raise ValueError(f"{repo}: existing {branch} must be updated to version {new_version}")
         return repo, checkout, branch, False
 
-    current = version(checkout)
-    major, minor, patch = current.split(".")
-    new_version = f"{major}.{minor}.{int(patch) + 1}"
     run("git", "switch", "-c", branch, cwd=checkout)
     shutil.rmtree(checkout / "skills")
     shutil.copytree(source / "skills", checkout / "skills")
