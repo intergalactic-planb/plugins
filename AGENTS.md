@@ -6,15 +6,15 @@ The `quotalogic` plugin for Claude, Codex and ChatGPT: skills in `skills/`, the 
 
 Develop all shared skills and references in `intergalactic-planb/plugins` (local checkout `hugin-plugins/staging/plugins`), including changes required by Hugin. Additions, edits, renames and deletions under `skills/` go to staging first. Test them with Hugin there. Each staging version has its own release.
 
-When the team chooses a published staging tag for distribution, run `python3 scripts/promote-skills.py <staging-tag>` from the staging checkout. This opens a release PR in each product repository with the tagged skills and references. Review and merge each PR to publish that product's release. Both product manifests use the selected published staging version. Products may stay on an older release until their promotion PRs merge. Brand settings, locales, MCP endpoints and packaging stay in their respective repositories.
+Run the `promote` script in `package.json` from the IDE or with `npm run promote` to use the latest published staging release. When the team chooses a specific published tag, pass it with `npm run promote -- <staging-tag>`. The script opens a release PR in each product repository with the tagged skills and references. Review and merge each PR to publish that product's release. Both product manifests use the selected published staging version. Products may stay on an older release until their promotion PRs merge. Brand settings, locales, MCP endpoints and packaging stay in their respective repositories.
 
-The command needs Python 3.9+, Git with a commit identity, and GitHub CLI signed in with read access to staging and branch/PR write access to both products. Install the product release workflows before the first promotion. A push to staging main releases the version in the manifests. For example, to promote the reviewed staging release:
+The command needs npm, Python 3.9+, Git with a commit identity, and GitHub CLI signed in with read access to staging and branch/PR write access to both products. Install the product release workflows before the first promotion. A push to staging main releases the version in the manifests. For example, to promote the reviewed staging release:
 
 ```sh
-python3 scripts/promote-skills.py v0.5.79
+npm run promote -- v0.5.79
 ```
 
-The command uses temporary clones, records the staging tag and commit in each PR, and prints the PR URLs. Retry the same command after a partial run to resume it. Merge the PRs after review. If a product release job fails after merge, rerun it in that product's Actions. Include product-specific changes in the next promotion from a newer published staging tag.
+The command uses temporary clones, records the staging tag and commit in each PR, and prints the PR URLs. Retry the same command after a partial run to resume it. If the release changes a product's MCP endpoint, include that product's `.mcp.json` and setup guide edits in its release PR before merging. Rebuild the Alice archives for a Quotcat endpoint change. If a product release job fails after merge, rerun it in that product's Actions.
 
 Among the two product repositories, only `quotcatapp/plugins` ships Yandex and Alice content. Its release PR rebuilds its own archives. Keep integration-specific files outside the shared skills tree.
 

@@ -1,0 +1,7 @@
+{
+  "name": "quotalogic-staging-plugin",
+  "private": true,
+  "scripts": {
+    "promote": "python3 scripts/promote-skills.py"
+  }
+}

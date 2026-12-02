@@ -14,6 +14,7 @@ PRODUCTS = ("quotcatapp/plugins", "getquotalogic/plugins")
 MANIFESTS = (".claude-plugin/plugin.json", ".codex-plugin/plugin.json")
 MARKER = ".github/staging-release"
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
+TAG = re.compile(f"v{VERSION.pattern}")
 
 
 def run(*args, cwd=None):
@@ -96,14 +97,17 @@ def prepare(repo, directory, source, tag, sha):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tag", help="published staging tag, e.g. v0.5.79")
-    tag = parser.parse_args().tag
-    if not tag.startswith("v") or not VERSION.fullmatch(tag[1:]):
+    parser.add_argument("tag", nargs="?", help="published staging tag (defaults to the latest release)")
+    requested_tag = parser.parse_args().tag
+    if requested_tag is not None and not TAG.fullmatch(requested_tag):
         parser.error("expected vMAJOR.MINOR.PATCH")
-    release = json.loads(run("gh", "release", "view", tag, "--repo", STAGING,
+    tag_arguments = [requested_tag] if requested_tag else []
+    release = json.loads(run("gh", "release", "view", *tag_arguments, "--repo", STAGING,
                              "--json", "tagName,isDraft"))
-    if release["isDraft"] or release["tagName"] != tag:
+    tag = release["tagName"]
+    if release["isDraft"] or not TAG.fullmatch(tag) or (requested_tag and tag != requested_tag):
         raise ValueError("Select a published staging release")
+    print(f"Promoting staging release {tag}", flush=True)
     with tempfile.TemporaryDirectory() as temp:
         directory = Path(temp)
         source = directory / "staging"
