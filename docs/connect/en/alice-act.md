@@ -35,7 +35,7 @@ Then follow the [personal setup steps](#personal-mcp-plugin-and-skills-zip).
 
 ### Yandex Cloud admin
 
-1. Download the [ready-to-upload Yandex Cloud plugin ZIP](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-cloud-0.5.85.zip). It contains MCP and all Quotalogic skills.
+1. Download the [ready-to-upload Yandex Cloud plugin ZIP](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-cloud-0.5.86.zip). It contains MCP and all Quotalogic skills.
 2. With the `ai.workProfiles.admin` role, open [Management in Yandex Cloud](https://aistudio.yandex.ru/manage). In **Плагины организации → Добавить плагин**, enter **Quotalogic Staging**, select the ZIP, and click **Добавить**.
 3. In **Профили**, open the profile you want to use. Add the package under **Плагины → Плагины организации**, then save the profile.
 4. With the `admin` role, in **Рабочие места**, issue the employee a workplace with this profile or assign the profile to an existing workplace. The employee needs an **Алиса AI Про для бизнеса** subscription and a workplace to use the plugin. [Workplaces](https://aistudio.yandex.ru/ru/docs/ai-studio/manage/operations/manage-runtimes)
@@ -47,6 +47,8 @@ Then follow the [personal setup steps](#personal-mcp-plugin-and-skills-zip).
 3. Ask Alice to show the catalogs using **Quotalogic Staging** and check that the response lists catalogs from the selected workspace.
 
 ## Personal MCP plugin and skills ZIP
+
+If you already set up a staging plugin by hand, update the server URL below and sign in again if Alice asks.
 
 ### 1. Get a Client ID in Quotalogic
 
@@ -66,7 +68,7 @@ Then follow the [personal setup steps](#personal-mcp-plugin-and-skills-zip).
    | --- | --- |
    | **Название** | `Quotalogic Staging` |
    | **Описание** | `Work with Quotalogic staging catalogs and proposals.` |
-   | **Адрес MCP-сервера** | `https://mcp-staging.quotalogic.io/mcp` |
+   | **Адрес MCP-сервера** | `https://mcp-staging.quotalogic.io` |
 
 3. Open **Дополнительно** and fill in the connection settings.
 
@@ -93,7 +95,7 @@ Then follow the [personal setup steps](#personal-mcp-plugin-and-skills-zip).
 
 ### 4. Upload skills
 
-1. Download the [ZIP with all Quotalogic skills](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.85.zip).
+1. Download the [ZIP with all Quotalogic skills](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.86.zip).
 2. In Alice, open **Плагины → Навыки**, click **+**, and upload the ZIP as is. The list will show one Quotalogic skill with all workflows.
 
 ### 5. Check the connection

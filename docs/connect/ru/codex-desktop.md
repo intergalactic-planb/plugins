@@ -32,7 +32,7 @@
 
 1. Если плагин ещё не добавлен в организацию, откройте **Admin Console → Plugins → Add → Import marketplace**. В **Source** укажите `https://github.com/intergalactic-planb/plugins`, **Path** оставьте пустым, в **Branch, tag, or commit** укажите `main`. Подтвердите доступ к GitHub, если появится запрос.
 2. В **Admin Console → Plugins** откройте **Quotalogic**. Выберите **Available**, чтобы сотрудники могли устанавливать плагин, или **Installed** для автоматической установки.
-3. Если **Quotalogic MCP** ещё нет, в браузере переключитесь в пространство организации и откройте **Plugins → + → Add custom MCP server**. Укажите имя `Quotalogic MCP`, тестовый адрес `https://mcp-staging.quotalogic.io/mcp` и авторизацию **OAuth**. Нажмите **Create as a plugin** и проверьте, что ChatGPT обнаружил инструменты.
+3. Если **Quotalogic MCP** ещё нет, в браузере переключитесь в пространство организации и откройте **Plugins → + → Add custom MCP server**. Укажите имя `Quotalogic MCP`, тестовый адрес `https://mcp-staging.quotalogic.io` и авторизацию **OAuth**. Нажмите **Create as a plugin** и проверьте, что ChatGPT обнаружил инструменты. Если подключение к тестовому серверу уже есть, обновите адрес или создайте подключение заново и повторите вход.
 4. В **Admin Console → Plugins** откройте **Quotalogic MCP** и настройте **Installation policy** для тех же сотрудников. В **Enterprise/Edu** доступ можно выдать по роли. В **Business** политика установки действует на всё рабочее пространство.
 
 ### Сотруднику

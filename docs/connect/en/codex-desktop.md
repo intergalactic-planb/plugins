@@ -32,7 +32,7 @@ If a member sees the Quotalogic skills but ChatGPT cannot read their catalogs, g
 
 1. If the workspace does not have the plugin yet, open **Admin Console → Plugins → Add → Import marketplace**. Set **Source** to `https://github.com/intergalactic-planb/plugins`, leave **Path** empty, and set **Branch, tag, or commit** to `main`. Authorize GitHub access if prompted.
 2. In **Admin Console → Plugins**, open **Quotalogic**. Choose **Available** to let members install it or **Installed** to install it automatically.
-3. If **Quotalogic MCP** is missing, switch to the organization workspace in your browser and open **Plugins → + → Add custom MCP server**. Use `Quotalogic MCP` as the name, `https://mcp-staging.quotalogic.io/mcp` as the staging URL, and **OAuth** for authentication. Select **Create as a plugin** and check that ChatGPT found the tools.
+3. If **Quotalogic MCP** is missing, switch to the organization workspace in your browser and open **Plugins → + → Add custom MCP server**. Use `Quotalogic MCP` as the name, `https://mcp-staging.quotalogic.io` as the staging URL, and **OAuth** for authentication. Select **Create as a plugin** and check that ChatGPT found the tools. If a staging connection already exists, update its URL or recreate the connection and sign in again.
 4. In **Admin Console → Plugins**, open **Quotalogic MCP** and set its **Installation policy** for the same members. With **Enterprise/Edu**, you can grant access by role. With **Business**, the installation policy applies to the whole workspace.
 
 ### For workspace members
