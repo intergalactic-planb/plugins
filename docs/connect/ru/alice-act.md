@@ -35,7 +35,7 @@
 
 ### Администратор Yandex Cloud
 
-1. Скачайте [готовый ZIP с плагином для Yandex Cloud](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-cloud-0.5.83.zip). В архиве MCP и все навыки Quotalogic.
+1. Скачайте [готовый ZIP с плагином для Yandex Cloud](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-cloud-0.5.84.zip). В архиве MCP и все навыки Quotalogic.
 2. С ролью `ai.workProfiles.admin` откройте [Управление в Yandex Cloud](https://aistudio.yandex.ru/manage). В разделе **Плагины организации → Добавить плагин** укажите название **Quotalogic Staging**, выберите ZIP и нажмите **Добавить**.
 3. В разделе **Профили** откройте нужный профиль. Добавьте пакет в блоке **Плагины → Плагины организации** и сохраните профиль.
 4. С ролью `admin` в разделе **Рабочие места** выдайте сотруднику место с этим профилем или назначьте профиль уже выданному месту. Для работы сотруднику нужны подписка **Алиса AI Про для бизнеса** и рабочее место. [Рабочие места](https://aistudio.yandex.ru/ru/docs/ai-studio/manage/operations/manage-runtimes)
@@ -66,7 +66,7 @@
    | --- | --- |
    | **Название** | `Quotalogic Staging` |
    | **Описание** | `Work with Quotalogic staging catalogs and proposals.` |
-   | **Адрес MCP-сервера** | `https://mcp-staging.quotalogic.io/mcp` |
+   | **Адрес MCP-сервера** | `https://staging.quotalogic.io/mcp` |
 
 3. Откройте **Дополнительно** и заполните настройки подключения.
 
@@ -76,8 +76,8 @@
    | **Способ авторизации** | **OAuth** |
    | **Авторизация OAuth-клиента** | **Без аутентификации** (без секрета клиента) |
    | **Идентификатор клиента (Client ID)** | Client ID, который вы скопировали в Quotalogic |
-   | **URL авторизации** | `https://mcp-staging.quotalogic.io/authorize` |
-   | **URL получения токена** | `https://mcp-staging.quotalogic.io/token` |
+   | **URL авторизации** | `https://staging.quotalogic.io/authorize` |
+   | **URL получения токена** | `https://staging.quotalogic.io/token` |
    | **Области доступа (Scopes)** | Оставьте пустым |
 
 4. Сверьте адрес возврата `https://alice.yandex.ru/plugins/oauth/callback` и нажмите **Создать**.
@@ -93,7 +93,7 @@
 
 ### 4. Загрузите навыки
 
-1. Скачайте [ZIP со всеми навыками Quotalogic](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.83.zip).
+1. Скачайте [ZIP со всеми навыками Quotalogic](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.84.zip).
 2. В Алисе откройте **Плагины → Навыки**, нажмите **+** и загрузите ZIP целиком. В списке появится один навык Quotalogic со всеми сценариями.
 
 ### 5. Проверьте подключение
