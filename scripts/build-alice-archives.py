@@ -105,8 +105,8 @@ def build():
     updates = {}
     for page in pages:
         original = page.read_text(encoding="utf-8")
-        if sorted(ARCHIVE_LINK.findall(original)) != sorted(PACKAGES):
-            raise SystemExit(f"Expected one link to each Alice archive in {page}")
+        if set(ARCHIVE_LINK.findall(original)) != set(PACKAGES):
+            raise SystemExit(f"Expected links to both Alice archives in {page}")
         updated = ARCHIVE_LINK.sub(lambda link: f"]({DOWNLOAD_BASE}/{filenames[link[1]]})", original)
         if updated != original:
             updates[page] = updated
