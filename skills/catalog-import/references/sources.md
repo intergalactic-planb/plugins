@@ -80,5 +80,7 @@ Use UTF-8 and put the XML declaration at the start. Use the chosen catalog curre
 ## A link from the user
 
 - A link to a file: download and read it first. For price imports, send the prepared XML in fileText or by the upload command. Pass links directly only for files with no mapped price columns.
+- If a PHP link returns an XML or YML feed, use an `.xml` filename and keep the original source URL.
+- Wait for a running download to finish. If it times out, tell the user that the file did not finish downloading in time and offer to use the file as an attachment.
 - A link to a page or a site is not a file: read the pages, make XML for prices or sections, or CSV for other flat data and give it in fileText.
 - You can not download it (no network): ask the user to attach the file.
