@@ -1,7 +1,5 @@
 # Connect Quotalogic to Alice AI
 
-**English** · [Русский](../ru/alice-act.md)
-
 | Alice version | What you need | How to connect Quotalogic |
 | --- | --- | --- |
 | [Personal Alice AI](#personal-alice-ai) | **Действуй!** with the **Алиса Плюс** add-on. | Create a personal MCP plugin and upload one ZIP with all the skills. |
@@ -15,8 +13,8 @@
 ### Connect the plugin
 
 1. Sign in to Quotalogic.
-2. Open the staging workspace.
-3. In the workspace settings, open **Агенты и доступ** (**Agents and access**) and turn on **Разрешить подключать агентов** (**Allow connecting agents**). You need workspace owner or admin permissions for this step.
+2. Open the test company.
+3. In the company settings, open **Агенты и доступ** (**Agents and access**) and turn on **Разрешить подключать агентов** (**Allow connecting agents**). You need company owner or admin permissions for this step.
 4. Open [Alice AI](https://alice.yandex.ru/) and switch to **Действуй!**. This mode requires the **Алиса Плюс** add-on.
 
    If you see **Получить ранний доступ**, click it and review the permissions Yandex requests for Mail, Disk and Calendar before confirming. [Yandex help](https://alice.yandex.ru/support/ru/assistant/chat/agent-act)
@@ -49,13 +47,13 @@
 
 10. If you are already signed in to Quotalogic, the agent connection page opens right away. If you are signed out, you will see a sign-in or registration form. Sign in or create an account.
 
-    On the connection page, check the workspace named in the Alice AI access request. If this is the workspace you want to connect, click **Разрешить**.
+    On the connection page, check the company named in the Alice AI access request. If this is the company you want to connect, click **Разрешить**.
 
 11. In Alice, open **Плагины → Мои**. Under **Созданные мной**, check that **Quotalogic Staging** appears with a check mark on its icon. In Quotalogic, check **Агенты и доступ → Мои подключения** (**My connections**) for **Алиса AI** (**Alice AI**).
 
 ### Add skills
 
-1. Download [the skills ZIP](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.90.zip).
+1. Download [the skills ZIP](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.92.zip).
 2. In Alice, open **Плагины → Навыки**, click **+**, and upload the ZIP as is. The list will show one Quotalogic skill with all workflows.
 
 ## Alice AI for Business in Yandex 360
@@ -72,8 +70,8 @@ Each employee creates their own plugin and signs in to Quotalogic with their own
 #### Connect the plugin
 
 1. Sign in to Quotalogic.
-2. Open the staging workspace.
-3. In the workspace settings, open **Агенты и доступ** (**Agents and access**) and turn on **Разрешить подключать агентов** (**Allow connecting agents**). You need workspace owner or admin permissions for this step.
+2. Open the test company.
+3. In the company settings, open **Агенты и доступ** (**Agents and access**) and turn on **Разрешить подключать агентов** (**Allow connecting agents**). You need company owner or admin permissions for this step.
 4. Open [Alice AI](https://alice.yandex.ru/), select the organization space and switch to **Задачи**.
 5. Open **Плагины** in the sidebar and click **+** to the right of the search field.
 6. Fill in the basic fields.
@@ -104,22 +102,22 @@ Each employee creates their own plugin and signs in to Quotalogic with their own
 
 10. If you are already signed in to Quotalogic, the agent connection page opens right away. If you are signed out, you will see a sign-in or registration form. Sign in or create an account.
 
-    On the connection page, check the workspace named in the Alice AI access request. If this is the workspace you want to connect, click **Разрешить**.
+    On the connection page, check the company named in the Alice AI access request. If this is the company you want to connect, click **Разрешить**.
 
 11. In Alice, open **Плагины → Мои**. Under **Созданные мной**, check that **Quotalogic Staging** appears with a check mark on its icon. In Quotalogic, check **Агенты и доступ → Мои подключения** (**My connections**) for **Алиса AI** (**Alice AI**).
 
 #### Add skills
 
-1. Download [the skills ZIP](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.90.zip).
+1. Download [the skills ZIP](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-skills-0.5.92.zip).
 2. In Alice, open **Плагины → Навыки**, click **+**, and upload the ZIP as is. The list will show one Quotalogic skill with all workflows.
 
 ## Alice AI Pro for Business in Yandex Cloud
 
-Sign in to Quotalogic with access to a staging workspace. The workspace owner or an admin turns on **Разрешить подключать агентов** (**Allow connecting agents**) under **Агенты и доступ** (**Agents and access**).
+Sign in to Quotalogic with access to a test company. The company owner or an admin turns on **Разрешить подключать агентов** (**Allow connecting agents**) under **Агенты и доступ** (**Agents and access**).
 
 ### Yandex Cloud admin
 
-1. Download the [ready-to-upload Yandex Cloud plugin ZIP](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-cloud-0.5.90.zip). It contains MCP and all Quotalogic skills.
+1. Download the [ready-to-upload Yandex Cloud plugin ZIP](https://raw.githubusercontent.com/intergalactic-planb/plugins/refs/heads/main/yandex/quotalogic-yandex-cloud-0.5.92.zip). It contains MCP and all Quotalogic skills.
 2. With the `ai.workProfiles.admin` role, open [Management in Yandex Cloud](https://aistudio.yandex.ru/manage). In **Плагины организации → Добавить плагин**, enter **Quotalogic Staging**, select the ZIP, and click **Добавить**.
 3. In **Профили**, open the profile you want to use. Add the package under **Плагины → Плагины организации**, then save the profile.
 4. With the `admin` role, in **Рабочие места**, issue the employee a workplace with this profile or assign the profile to an existing workplace. The employee needs an **Алиса AI Про для бизнеса** subscription and a workplace to use the plugin. [Workplaces](https://aistudio.yandex.ru/ru/docs/ai-studio/manage/operations/manage-runtimes)
@@ -127,5 +125,5 @@ Sign in to Quotalogic with access to a staging workspace. The workspace owner or
 ### Employee using a workplace
 
 1. Open [Alice AI Pro for Business](https://aistudio.yandex.ru/agents) with your organization account and select the workplace with the assigned profile.
-2. In the plugin catalog, open **Quotalogic Staging**. If Alice asks you to connect Quotalogic, sign in with your Quotalogic account, check the staging workspace, and approve access.
-3. Ask Alice to show the catalogs using **Quotalogic Staging** and check that the response lists catalogs from the selected workspace.
+2. In the plugin catalog, open **Quotalogic Staging**. If Alice asks you to connect Quotalogic, sign in with your Quotalogic account, check the test company, and approve access.
+3. Ask Alice to show the catalogs using **Quotalogic Staging** and check that the response lists catalogs from the selected company.

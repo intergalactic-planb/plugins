@@ -1,12 +1,7 @@
-# Claude in a terminal
+# Claude CLI
 
-[English](claude-terminal.md) · [Русский](../ru/claude-terminal.md)
-
-For `claude` in a terminal. For the Claude app: [Claude app](claude-desktop.md).
-
-For the **Chat** tab: [Claude chat](claude-chat.md).
-
-Plugins need a paid Claude plan: Pro, Max, Team or Enterprise. The `intergalactic-planb/plugins` repository must be public.
+> [!WARNING]
+> Installing plugins requires a paid Claude plan (Pro, Max, Team or Enterprise).
 
 ## Install
 
@@ -27,7 +22,7 @@ The message `SSH not configured, cloning via HTTPS` is not an error.
 1. Start `claude` and type `/mcp`.
 2. With the down arrow choose `plugin:quotalogic:quotalogic` (it is at the end of the list) and press Enter.
 3. Choose **Authenticate**.
-4. In the browser sign in to Quotalogic, check the workspace and confirm.
+4. In the browser sign in to Quotalogic, check the company and confirm.
 5. Return to the terminal: the status is `connected`. Ask: "Show my catalogs". A list of your catalogs appears.
 
 ## In the Claude app
@@ -61,4 +56,3 @@ The second command removes the plugin too. To reset the Quotalogic sign-in, type
 | `plugin:quotalogic:quotalogic` is not in `/mcp` | Close `claude` (`/exit`) and start it again. If that does not help: `claude plugin marketplace update quotalogic-plugins` and start `claude` again |
 | Status `needs sign-in` | Choose the server, then **Authenticate** |
 | The menu shows **Re-authenticate**, not **Authenticate** | You are already signed in. To sign in again, choose **Re-authenticate** or **Clear authentication** |
-| The marketplace cannot be added | Check that the repository is public and repeat the command |

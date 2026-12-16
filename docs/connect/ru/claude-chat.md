@@ -1,10 +1,9 @@
 # Чат Claude
 
-[English](../en/claude-chat.md) · **Русский**
+> [!WARNING]
+> Для установки плагинов нужна платная подписка Claude: Pro, Max, Team или Enterprise.
 
-Для вкладки **Chat** приложения Claude. Для вкладки **Code**: [Приложение Claude](claude-desktop.md).
-
-Для плагинов нужна платная подписка Claude: Pro, Max, Team или Enterprise. Репозиторий `intergalactic-planb/plugins` должен быть публичным.
+Вкладка **Chat** приложения Claude.
 
 ## Установить
 
@@ -19,7 +18,7 @@
 2. В окне **Add custom connector** нажмите **Continue**.
 3. В следующем окне ничего не меняйте (выбраны **Sign in now** и **Register automatically**) и нажмите **Add**.
 4. На странице «Finish connecting a connector?» нажмите **Continue connecting**.
-5. В браузере войдите в Quotalogic, проверьте рабочее пространство и подтвердите.
+5. В браузере войдите в Quotalogic, проверьте Компанию и подтвердите.
 6. В карточке плагина появятся **Added** и **Connected**. Кнопка **Finish setup** исчезнет сама.
 7. Начните новый чат и спросите: «Покажи мои каталоги». Появится список ваших каталогов.
 

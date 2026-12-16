@@ -1,12 +1,9 @@
 # Приложение Claude
 
-[English](../en/claude-desktop.md) · **Русский**
+> [!WARNING]
+> Для установки плагинов нужна платная подписка Claude: Pro, Max, Team или Enterprise.
 
-Для `claude` в терминале: [Claude в терминале](claude-terminal.md).
-
-Для вкладки **Chat**: [Чат Claude](claude-chat.md).
-
-Для плагинов нужна платная подписка Claude: Pro, Max, Team или Enterprise. Репозиторий `intergalactic-planb/plugins` должен быть публичным.
+Вкладка **Code** приложения Claude.
 
 ## Установить
 
@@ -21,7 +18,7 @@
 2. Введите `/mcp` и отправьте. После `/mcp` ничего не пишите.
 3. В окне **MCP servers** нажмите **Connect** у `quotalogic`.
 4. Приложение спросит «Open mcp-staging.quotalogic.io to authorize quotalogic?». Нажмите **OK**.
-5. В браузере войдите в Quotalogic, проверьте рабочее пространство и подтвердите.
+5. В браузере войдите в Quotalogic, проверьте Компанию и подтвердите.
 6. В новой сессии спросите: «Покажи мои каталоги». Появится список ваших каталогов.
 
 ## Импорт файла: разрешить домен
