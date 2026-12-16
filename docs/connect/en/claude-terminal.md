@@ -27,7 +27,7 @@ The message `SSH not configured, cloning via HTTPS` is not an error.
 1. Start `claude` and type `/mcp`.
 2. With the down arrow choose `plugin:quotalogic:quotalogic` (it is at the end of the list) and press Enter.
 3. Choose **Authenticate**.
-4. In the browser sign in to Quotalogic, check the workspace and confirm.
+4. In the browser sign in to Quotalogic, check the company and confirm.
 5. Return to the terminal: the status is `connected`. Ask: "Show my catalogs". A list of your catalogs appears.
 
 ## In the Claude app

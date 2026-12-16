@@ -21,7 +21,7 @@ Plugins need a paid Claude plan: Pro, Max, Team or Enterprise. The `intergalacti
 2. Type `/mcp` and send it. Write nothing after `/mcp`.
 3. In the **MCP servers** window click **Connect** next to `quotalogic`.
 4. The app asks "Open mcp-staging.quotalogic.io to authorize quotalogic?". Click **OK**.
-5. In the browser sign in to Quotalogic, check the workspace and confirm.
+5. In the browser sign in to Quotalogic, check the company and confirm.
 6. In a new session ask: "Show my catalogs". A list of your catalogs appears.
 
 ## Update

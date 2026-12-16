@@ -26,7 +26,7 @@ codex plugin add quotalogic@quotalogic-plugins
    codex mcp login quotalogic
    ```
 
-2. Откроется браузер. Войдите в Quotalogic, проверьте рабочее пространство и подтвердите.
+2. Откроется браузер. Войдите в Quotalogic, проверьте Компанию и подтвердите.
 3. В терминале появится `Successfully logged in to MCP server 'quotalogic'`.
 4. Проверьте вход: `codex mcp list`. У `quotalogic` в колонке `Auth` стоит `OAuth`.
 5. Запустите `codex` и спросите: «Покажи мои каталоги». Появится список ваших каталогов.

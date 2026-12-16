@@ -26,7 +26,7 @@ codex plugin add quotalogic@quotalogic-plugins
    codex mcp login quotalogic
    ```
 
-2. The browser opens. Sign in to Quotalogic, check the workspace and confirm.
+2. The browser opens. Sign in to Quotalogic, check the company and confirm.
 3. The terminal prints `Successfully logged in to MCP server 'quotalogic'`.
 4. Check the sign-in: `codex mcp list`. In the `Auth` column `quotalogic` shows `OAuth`.
 5. Start `codex` and ask: "Show my catalogs". A list of your catalogs appears.
