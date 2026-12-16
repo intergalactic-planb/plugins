@@ -1,12 +1,7 @@
-# Claude in a terminal
+# Claude CLI
 
-[English](claude-terminal.md) · [Русский](../ru/claude-terminal.md)
-
-For `claude` in a terminal. For the Claude app: [Claude app](claude-desktop.md).
-
-For the **Chat** tab: [Claude chat](claude-chat.md).
-
-Plugins need a paid Claude plan: Pro, Max, Team or Enterprise. The `intergalactic-planb/plugins` repository must be public.
+> [!WARNING]
+> Installing plugins requires a paid Claude plan (Pro, Max, Team or Enterprise).
 
 ## Install
 
@@ -61,4 +56,3 @@ The second command removes the plugin too. To reset the Quotalogic sign-in, type
 | `plugin:quotalogic:quotalogic` is not in `/mcp` | Close `claude` (`/exit`) and start it again. If that does not help: `claude plugin marketplace update quotalogic-plugins` and start `claude` again |
 | Status `needs sign-in` | Choose the server, then **Authenticate** |
 | The menu shows **Re-authenticate**, not **Authenticate** | You are already signed in. To sign in again, choose **Re-authenticate** or **Clear authentication** |
-| The marketplace cannot be added | Check that the repository is public and repeat the command |

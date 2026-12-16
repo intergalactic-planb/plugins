@@ -1,10 +1,9 @@
 # Чат Claude
 
-[English](../en/claude-chat.md) · **Русский**
+> [!WARNING]
+> Для установки плагинов нужна платная подписка Claude: Pro, Max, Team или Enterprise.
 
-Для вкладки **Chat** приложения Claude. Для вкладки **Code**: [Приложение Claude](claude-desktop.md).
-
-Для плагинов нужна платная подписка Claude: Pro, Max, Team или Enterprise. Репозиторий `intergalactic-planb/plugins` должен быть публичным.
+Вкладка **Chat** приложения Claude.
 
 ## Установить
 

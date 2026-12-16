@@ -1,10 +1,4 @@
-# Codex in a terminal
-
-[English](codex-terminal.md) · [Русский](../ru/codex-terminal.md)
-
-For `codex` in a terminal. For the ChatGPT app: [ChatGPT app](codex-desktop.md).
-
-The `intergalactic-planb/plugins` repository must be public.
+# Codex CLI
 
 ## Install
 

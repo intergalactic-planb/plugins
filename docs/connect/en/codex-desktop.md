@@ -1,10 +1,6 @@
 # ChatGPT app
 
-[English](codex-desktop.md) · [Русский](../ru/codex-desktop.md)
-
-For the desktop ChatGPT app: the **Codex** and **ChatGPT** tabs. For a terminal: [Codex in a terminal](codex-terminal.md).
-
-The `intergalactic-planb/plugins` repository must be public.
+For the desktop ChatGPT app: the **Codex** and **ChatGPT** tabs.
 
 ## Install
 

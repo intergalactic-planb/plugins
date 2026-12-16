@@ -1,12 +1,9 @@
 # Приложение Claude
 
-[English](../en/claude-desktop.md) · **Русский**
+> [!WARNING]
+> Для установки плагинов нужна платная подписка Claude: Pro, Max, Team или Enterprise.
 
-Для `claude` в терминале: [Claude в терминале](claude-terminal.md).
-
-Для вкладки **Chat**: [Чат Claude](claude-chat.md).
-
-Для плагинов нужна платная подписка Claude: Pro, Max, Team или Enterprise. Репозиторий `intergalactic-planb/plugins` должен быть публичным.
+Вкладка **Code** приложения Claude.
 
 ## Установить
 

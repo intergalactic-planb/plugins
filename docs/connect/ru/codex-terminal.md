@@ -1,10 +1,4 @@
-# Codex в терминале
-
-[English](../en/codex-terminal.md) · **Русский**
-
-Для `codex` в терминале. Для приложения ChatGPT: [Приложение ChatGPT](codex-desktop.md).
-
-Репозиторий `intergalactic-planb/plugins` должен быть публичным.
+# Codex CLI
 
 ## Установить
 

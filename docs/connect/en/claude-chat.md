@@ -1,10 +1,9 @@
 # Claude chat
 
-[English](claude-chat.md) · [Русский](../ru/claude-chat.md)
+> [!WARNING]
+> Installing plugins requires a paid Claude plan (Pro, Max, Team or Enterprise).
 
-For the **Chat** tab of the Claude app. For the **Code** tab: [Claude app](claude-desktop.md).
-
-Plugins need a paid Claude plan: Pro, Max, Team or Enterprise. The `intergalactic-planb/plugins` repository must be public.
+The **Chat** tab in the Claude app.
 
 ## Install
 
