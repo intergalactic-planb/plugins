@@ -75,12 +75,12 @@ Use UTF-8 and put the XML declaration at the start. Use the chosen catalog curre
 1. When you prepared XML or CSV, use that file from then on. For a native Excel update, use the workbook and the sheet selection that you showed in the preview.
 2. Show the user the rows (all of them up to 30, else the first ones) with their sections, what is missing (no price…) and the currency (of the catalog, and of the workspace when it is another one). If the user corrects something, show the rows again.
 3. A new catalog from PDF: import_to_new_catalog with the name of the source and .xml as fileName (supplier-catalog.xml) and the whole XML in fileText. It changes nothing and gives a summary and a code. Show the summary with the rows and wait for a yes; then commit_import with the code starts the import at once.
-4. An update from PDF: match the rows with the catalog first, then make XML for the import with the key of the catalog and only the values that change; give it in fileText of preview_import.
+4. An update from PDF: match the rows with the catalog first, then make XML for the import with the key of the catalog and only the values that change. Use the disk or text path in section 4 of the import skill.
 
 ## A link from the user
 
-- A link to a file: download and read it first. For price imports, send the prepared XML in fileText or by the upload command. Pass links directly only for files with no mapped price columns.
+- A link to a file: download and read it first. For price imports, send the prepared XML in fileText or by the upload command. For an XML update that keeps existing sections, pass fileUrl only if the file needs no edits and no prices are mapped. The service downloads it before confirmation. Keep previewId for the forecast. For other imports, pass links directly only for files without mapped prices.
 - If a PHP link returns an XML or YML feed, use an `.xml` filename and keep the original source URL.
 - Wait for a running download to finish. If it times out, tell the user that the file did not finish downloading in time and offer to use the file as an attachment.
-- A link to a page or a site is not a file: read the pages, make XML for prices or sections, or CSV for other flat data and give it in fileText.
+- For a page or site, read the pages and prepare XML for prices or sections, or CSV for other flat data. Send the prepared file as described in section 4 of the import skill.
 - You can not download it (no network): ask the user to attach the file.
