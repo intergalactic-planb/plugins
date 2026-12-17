@@ -55,6 +55,8 @@ The answers of the tools have the exact rules ("next", "guide", a refusal with a
 
 If the import is still running, tell the user. Once it finishes, report its status. When `result` is present, tell the user how many products were updated, added and deleted and how many file rows were skipped. Include explicit zeros. If `result` is missing or null, say that exact counts are unavailable. Never infer counts from the forecast, progress percentage or catalog snapshot.
 
+If diagnostics explain why rows were skipped, tell the user the reason even when there are no text warnings. Mention a row number only if the import service provided it.
+
 ## 4. How the file gets to the service
 
 - You can run commands with network: the command from the answer of the tool (the default).
