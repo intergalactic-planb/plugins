@@ -79,7 +79,7 @@ Use UTF-8 and put the XML declaration at the start. Use the chosen catalog curre
 
 ## A link from the user
 
-- A link to a file: download and read it first. For price imports, send the prepared XML in fileText or by the upload command. For an XML update that keeps existing sections, pass fileUrl only if the file needs no edits and no prices are mapped. The service downloads it before confirmation. Keep previewId for the forecast. For other imports, pass links directly only for files without mapped prices.
+- A link to a file: download and read it first. For price imports, send the prepared XML in fileText or by the upload command. For CSV, Excel or XML updates that keep existing sections, pass fileUrl only if the file needs no edits and no prices are mapped. The service downloads it before confirmation. Keep previewId for the forecast. For other imports, pass links directly only for files without mapped prices.
 - If a PHP link returns an XML or YML feed, use an `.xml` filename and keep the original source URL.
 - Wait for a running download to finish. If it times out, tell the user that the file did not finish downloading in time and offer to use the file as an attachment.
 - For a page or site, read the pages and prepare XML for prices or sections, or CSV for other flat data. Send the prepared file as described in section 4 of the import skill.
