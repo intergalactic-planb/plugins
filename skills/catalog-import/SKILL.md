@@ -64,6 +64,8 @@ The answers of the tools have the exact rules ("next", "guide", a refusal with a
 
 If the import is still running, tell the user. Once it finishes, report its status. When `result` is present, report `updatedProducts` as products processed for update, including products whose values stayed the same. Report products added and deleted and file rows skipped. Include explicit zeros. Never infer these counts from the forecast, progress percentage or catalog snapshot.
 
+For FAIL, lead with the failure and explain the reported error in plain language, even at 100% progress. For both creation and updates, label any counts in `result` as partial and include explicit zeros. If `result` is missing or null, omit the counts. Report warnings and known skip reasons separately from the failure, even when there are no text warnings. Some changes may already have been saved. Do not assume a rollback or claim specific changes without verification. Stop without retrying the import.
+
 After SUCCESS or SUCCESS_WITH_WARNINGS, if `result` is missing or null, follow the original request.
 
 - For a new catalog, confirm creation and report the verified catalog details. Do not mention missing counts.
@@ -71,7 +73,7 @@ After SUCCESS or SUCCESS_WITH_WARNINGS, if `result` is missing or null, follow t
 
 In both cases, report warnings and explain any known reasons for skipped rows.
 
-For updates, report actual changes separately using the before and after snapshots. Count each affected product once per column, even if it appears in several sections. For example, one product processed can mean one price changed from €11 to €13 or zero prices changed if it was already €13. If verification is incomplete, report only confirmed changes and say which products or values you could not check. Give a total of zero changes only after checking all affected values.
+After a successful update, report actual changes separately using the before and after snapshots. Count each affected product once per column, even if it appears in several sections. For example, one product processed can mean one price changed from €11 to €13 or zero prices changed if it was already €13. If verification is incomplete, report only confirmed changes and say which products or values you could not check. Give a total of zero changes only after checking all affected values.
 
 If diagnostics explain why rows were skipped, tell the user the reason even when there are no text warnings. Mention a row number only if the import service provided it.
 
@@ -92,7 +94,7 @@ For a new catalog or an update that changes section assignments, upload a disk f
 - If the service explicitly refuses to start, explain why. For a stale forecast or an expired unused code, get a fresh preview, show the summary and wait for a new yes. If an import is already running, stop.
 - If the launch reply is lost, times out or leaves the start unconfirmed, the import may already be running. This includes a launch accepted without an importId. Tell the user the outcome is unknown. Never retry commit_import, repeat the upload or start another session to bypass the uncertainty. A used code alone does not prove success or failure.
 - Check import_status only with the importId for that exact run. If you have no such ID, explain that the start must be verified before any further action and stop. Never guess the run from the latest import.
-- The import failed: tell the user in simple words what went wrong, and stop. Do not fill the catalog another way (columns and products one by one): the user said yes to this import, not to that.
+- If import_status reports FAIL, explain the error and show any partial counts as described in [Import results](#import-results). Stop without retrying or filling the catalog another way.
 - The limit of the tariff is reached: do not try again; tell the user.
 
 ## Never
