@@ -57,7 +57,14 @@ The answers of the tools have the exact rules ("next", "guide", a refusal with a
 
 ## Import results
 
-If the import is still running, tell the user. Once it finishes, report its status. When `result` is present, report `updatedProducts` as products processed for update, including products whose values stayed the same. Report products added and deleted and file rows skipped. Include explicit zeros. If `result` is missing or null, say that the service's counts are unavailable. Never infer these counts from the forecast, progress percentage or catalog snapshot.
+If the import is still running, tell the user. Once it finishes, report its status. When `result` is present, report `updatedProducts` as products processed for update, including products whose values stayed the same. Report products added and deleted and file rows skipped. Include explicit zeros. Never infer these counts from the forecast, progress percentage or catalog snapshot.
+
+After SUCCESS or SUCCESS_WITH_WARNINGS, if `result` is missing or null, follow the original request.
+
+- For a new catalog, confirm creation and report the verified catalog details. Do not mention missing counts.
+- For an update, say that the service's counts are unavailable.
+
+In both cases, report warnings and explain any known reasons for skipped rows.
 
 For updates, report actual changes separately using the before and after snapshots. Count each affected product once per column, even if it appears in several sections. For example, one product processed can mean one price changed from €11 to €13 or zero prices changed if it was already €13. If verification is incomplete, report only confirmed changes and say which products or values you could not check. Give a total of zero changes only after checking all affected values.
 
