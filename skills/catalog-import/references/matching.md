@@ -11,7 +11,7 @@ For an update when the keys of the file are not exact, the source is a PDF or a 
    - When several rows of the file have the same key, the key does not choose the row: compare every attribute that each row states with each product, and propose the row that fits each product and ask the user to confirm the choice.
    - If no existing catalog key can target only the approved products, skip the affected rows and explain why. You can offer a separate task to add and fill a unique key (create_field). Do not do that without the user agreeing to the separate change.
 4. Ask about likeness, contradictory data, several candidates and repeated source keys. Show the source row, candidate products, the matching and differing attributes, and the current and proposed values. Group cases only when the same decision applies. The user can confirm the pair or ask to skip it. Report an explicit skip without asking again. Use a threshold ("show me everything below 90%") only when the user named it; a percent is your estimate, not a measure.
-5. Before preview_import tell the user in simple words: which products change and from what to what (all of them for a short file, examples for a long one); how many rows matched by the exact key, by likeness (confirmed, not confirmed), how many are new, how many are skipped and why, the duplicates inside the file, the products of the catalog that are not in the file; and the problems of the file with an offer ("rows 384–400 have no currency, the others look like USD: apply USD?"), never an error text. Give the user the CSV of the pairs (the row of the file, the product, how it was matched, what was decided, and the number of the question: the same for the products of one question). Count source rows for the matching report. For a CSV, Excel or XML session that keeps existing sections, use this report to explain the matches and compare them with the forecast. When changing section assignments, send it as matchReport with preview_import. Also list every row used for several products and every key repeated in the file, with the difference or chosen row and whether the user confirmed it.
+5. Before preview_import tell the user in simple words: which products change and from what to what (all of them for a short file, examples for a long one); how many rows matched by the exact key, by likeness (confirmed, not confirmed), how many are new, how many are skipped and why, the duplicates inside the file, the products of the catalog that are not in the file; and the problems of the file with an offer ("rows 384–400 have no currency, the others look like USD: apply USD?"), never an error text. Give the user the CSV of the pairs (the row of the file, the product, how it was matched, what was decided, and the number of the question: the same for the products of one question). Count source rows for the matching report. Send matchReport for each forecast and for a full preview that changes sections. Count rows in the original selection before filtering or expanding them. If the key or selection changes, redo the comparison. Also list every row used for several products and every key repeated in the file, with the difference or chosen row and whether the user confirmed it.
 6. Prepare the import file. Keep the original Excel when the selected sheets and range contain exactly the agreed rows and keys. If selection cannot express the plan, prepare an Excel file that preserves the layout or use XML for section paths. Use XML with field currencies for prices, XML for a PDF, and CSV for other flat data. Use current catalog key values and only the values that change. A shared key can update every product with that value. Use it only if the user approved all those updates with the same source values. Otherwise choose an existing key that targets the selected product alone, or skip the row. Get separate approval for the final preview before writing. Before asking to add new products, verify the mapping of their names to the catalog column with the name role. Leave out unnamed new rows, report them as skipped, and ask about adding only the eligible rows (addNew). Never make up a value. Omit a missing price from the XML.
 
 ## matchReport
@@ -20,7 +20,26 @@ Every number of the side of the file is counted in rows of the file of the user,
 
 Example: the file of the user has 234 rows with a product; 150 have the key of a product (one of them gives its value to three products, 60 do not change the value: all count), 8 were matched by likeness and confirmed, 10 look alike and are not decided, 22 have no product in the catalog, 44 have no value or are discontinued: sourceRows 234, exact 150, fuzzyConfirmed 8, fuzzySkipped 10, newRows 22, skippedRows 44.
 
-Always give two lists, `[]` when there are none:
+For every file forecast include `matchReport.exclusions` if fuzzySkipped or skippedRows is positive. Give one entry per excluded source row. Use its original key or name for `row`, adding the sheet and row number to distinguish repeats. Set `group` to `fuzzySkipped` or `skippedRows` and give a short factual `reason` in the user's language. Omit the list or send [] if both counts are zero. A new row awaiting permission to add stays in newRows. Do not report it as an exclusion.
+
+For example, original rows A, B, C, B? and X give this report if the user chose both A1 and A2 for A, B matches exactly, C is new, B? is ambiguous and X was excluded on request.
+
+```json
+{
+  "sourceRows": 5, "exact": 2, "fuzzyConfirmed": 0, "fuzzySkipped": 1,
+  "newRows": 1, "skippedRows": 1, "catalogOnly": 2,
+  "oneRowManyProducts": [{"row":"A","products":2,"differ":"SKU","userSaid":true}],
+  "manyRowsOneKey": [],
+  "exclusions": [
+    {"row":"B?","group":"fuzzySkipped","reason":"Ambiguous match"},
+    {"row":"X","group":"skippedRows","reason":"Excluded at your request"}
+  ]
+}
+```
+
+Explain that three original rows produced four entries A1, A2, B and C. Keep both explanations when C changes from a candidate to a planned addition. The service sees only the prepared file. Never add pre-filtered exclusions to its skipped row count.
+
+Always give the following two lists, `[]` when there are none:
 
 - `oneRowManyProducts`: each row whose value goes to more than one product; the row, number of products, every difference found in the file and catalog data, and whether the user confirmed applying the row to all of them. Use an empty difference only when none was found; no kind of attribute is harmless by default. Several candidates still need confirmation when the difference is empty.
 - `manyRowsOneKey`: each key that occurs in more than one row; the key, number of rows, which row was chosen for which product and why, and whether the user confirmed the choice.
