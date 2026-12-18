@@ -9,7 +9,7 @@ The import takes only files: Excel (.xlsx, .xls), CSV (.csv) and XML (.xml, incl
 - A site whose products appear only after the page runs its scripts (the HTML has no products): open it in the browser and go through every category and product page. No browser: say so and ask for a browser, an export of the products or their text. Never guess addresses of the site.
 - Take only the products. Leave out the header of the document, the titles of sections (they become sections), the totals, notes like "with VAT".
 - For an original Excel update with sections, read the selected sheets and the data range yourself. Give the same selection for matching and the preview. Set `excel.sheets` to `first`, `all`, or `exceptFirst`. The default is all sheets, including for section changes. Show the choice before confirmation. For explicit bounds give inclusive, one-based `excel.range` and omit its last row to read to the end.
-- The importer uses the keys and rows in the workbook. If the selected sheets and range still contain excluded rows or keys that need correction, prepare a filtered workbook with its layout or prepare XML with the agreed paths and keys. Prepare XML for mapped prices. Use a fresh preview after any change.
+- The importer uses the keys and rows in the workbook. If the selected sheets and range contain excluded rows or need different keys or values, prepare a corrected workbook with its layout or prepare XML with the agreed paths, keys and values. Prepare XML for mapped prices. Use a fresh preview after any change.
 - Several files with a common identifier (a price list and a list of descriptions): read every file, join them by the identifier, one row a product.
 
 ## One product at a time
