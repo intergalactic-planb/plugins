@@ -42,6 +42,13 @@ After the import read the columns with get_catalog. If the price, the code or th
 - Do not look up currency pairs or recalculate amounts for this replacement.
 - When adding a money column by hand in an existing catalog, its initial currency is the catalog currency. If the catalog currency is unavailable, explain that the column cannot be added this way and wait.
 
+## Explicit currency conversion during an update
+
+- Keep source amounts and currencies unless the user asks for conversion or agrees to a code replacement as described above. A replacement keeps the amount. For conversion, verify the source currency and a writable money column in the target currency. If either is unclear or unavailable, pause and ask only about that issue. Keep the other decisions. Do not create a calculated column.
+- For an existing catalog rate, read get_currency_rates. Check both directions. Use the positive effective rate for BANK or FIXED. For FIXED, show any bank reference separately. Report a missing pair only when the list is complete. If the pair is missing or the rate cannot be verified, explain why and wait. Never substitute a quote, create a pair or change a shared rate for the import.
+- Convert each original amount once using decimal arithmetic. Multiply in the stored direction (1 USD = 0.90 EUR gives 100 USD × 0.90 = 90 EUR). Divide in the opposite direction (1 EUR = 1.25 USD gives 100 USD ÷ 1.25 = 80 EUR). Do not round an intermediate rate. Leave amounts already in the target currency unchanged.
+- Round the converted result once to two decimal places before writing XML. At an exact tie choose the higher value (0.045 → 0.05, -0.045 → -0.04). Check every result and the field currency against the plan. Show the source amounts, rate, direction and results before approval.
+
 ## The currency of a money column
 
 - Read the source currency from its header, cell format, or XML markers. Ask if it is unclear. Prepare XML with the chosen currency in the definition of each money field (references/sources.md). Use a separate field for each kind of price and currency. Put numbers in the offers and leave out missing prices.
@@ -49,5 +56,5 @@ After the import read the columns with get_catalog. If the price, the code or th
 - Keep the plain name for the main source currency of a price kind. Give an additional currency of that same price a temporary distinct name, for example "Price CHF". Use a separate field ID and an explicit currency. After success rename it to the final name agreed in the preview, then check the amounts and currencies. Ask separately before correcting a role.
 - When two columns have one name, the tools show them with the currency: "Price (GBP)", "Price (USD)" (a column in the catalog currency keeps the plain name). Use these labels in the tools; the real name is "Price". To the user say "Price" in USD, never "Price (USD)" or "Price USD", and do not rename again.
 - Before the yes the table shows the final names and currencies, not the temporary name: "Price" — GBP, "Price" — USD. Tell the user plainly which products have a price only in another currency and where it goes: "all prices are in pounds; these products have a price only in dollars, so it is in a separate column 'Price' in USD".
-- An update: such a price goes into the column of the same name in its currency (other tools show it as "Price (USD)"). The catalog has none: add it before the import (create_field, then update_catalog for its currency and name) after the user's yes.
-- Import prices from CSV, Excel, XML, attachments or links through prepared XML. A price update must use the same currency as its destination column. If they differ, resolve the destination or the replacement with the user before the preview.
+- For an update without conversion, put the price in the column of the same name in its currency (other tools show it as "Price (USD)"). The catalog has none: add it before the import (create_field, then update_catalog for its currency and name) after the user's yes.
+- Import prices from CSV, Excel, XML, attachments or links through prepared XML. The prepared price must use the currency of its destination column. If they differ, resolve the destination or the replacement with the user before the preview.

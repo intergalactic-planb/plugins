@@ -14,9 +14,10 @@ The import takes only files: Excel (.xlsx, .xls), CSV (.csv) and XML (.xml, incl
 
 ## One product at a time
 
-- The name exactly as written, letter by letter: do not change mixed Latin and Cyrillic letters, spaces or dashes.
+- Keep product names exactly as written unless the user requests a format. Preserve mixed Latin and Cyrillic letters, spaces and dashes in unchanged parts. Build formatted names from known source values. Ask if a required part is missing or ambiguous.
+- Keep source units unless the user requests a conversion. Convert from a known unit to a compatible one just once. For example, 1500 W becomes 1.5 kW. Keep values already in kW unchanged when kW is the target. Ask about unknown or incompatible units.
 - The price is the number only, with a dot (12,50 → 12.50). Never make it up.
-- Ask which currency to use for the catalog if the choice is unclear. If the requested currency is refused, list the available choices from the refusal and wait for the user to pick one. Call import_to_new_catalog again, show the revised table with its new summary and wait for a separate yes to it before commit_import. Keep every amount and its supported source currency. For an unsupported price column currency, follow references/columns.md before preparing the preview.
+- For a new catalog, ask which currency to use if the choice is unclear. If the requested currency is refused, list the available choices from the refusal and wait for the user to pick one. Call import_to_new_catalog again, show the revised table with its new summary and wait for a separate yes to it before commit_import. Keep every amount and its supported source currency. For an unsupported price column currency, follow references/columns.md before preparing the preview.
 - The characteristics that most products have are columns of the kind text (a size, a material, a weight…); the ones of one product go into the description.
 - Pictures: a site gives them — a column of the kind list with the full addresses of the pictures of the product (https://…, as the page shows them, not made up); several in one cell are separated by ; (put such a cell in double quotes). A PDF gives none.
 - Never add a column that no source has.
@@ -58,7 +59,9 @@ Use UTF-8 and put the XML declaration at the start. Use the chosen catalog curre
 
 - Put the catalog name first. For an update use the current catalog name and omit `<tags>` so existing roles are kept.
 - Define every mapped column before the offers. Use a distinct ID starting with `col-` followed by lowercase letters, digits or hyphens. For updates use the exact sourceKey returned by setup for each field (for example, param[col-sku]). For a new catalog use the field ID. Types in the XML are string, money, number and list. For a new catalog, add tags for the agreed roles of the name, main price, code and image fields when present.
-- Write currency codes only on the money field definitions. Write only decimal amounts in the price params. Omit each missing price param.
+- Write currency codes only on the money field definitions. Write only decimal amounts in the price params.
+- If the user asks to exclude rows without a price, omit the entire row before matching. This prevents both updating any part of an existing product and adding a new one. Report the reason. Otherwise keep the row and omit the missing price param. An empty numeric param clears the current value on update. Never send an empty param for an unknown price.
+- An explicit zero passes the missing-price filter. Show new products priced at zero and any changes from a nonzero price to zero before approval. Ask about unreadable prices instead of treating them as missing or zero.
 - For pictures, use a list field and one param with the complete link per picture. A PDF gives no pictures. Escape XML characters in names and values.
 - A flat file omits the categories and category IDs. With sections, use numeric category IDs and reference only listed categories in the offers.
 
