@@ -72,14 +72,14 @@ Use UTF-8 and put the XML declaration at the start. Use the chosen catalog curre
 
 ## Then
 
-1. Use the latest prepared XML or CSV for the preview. Keep the original source intact. For a correction to an existing catalog update, rebuild the file from that source with all active decisions and follow step 6 of the update workflow. If the original is unavailable, ask for it before reconstructing missing values. For a native Excel update, use the workbook and the sheet selection that you showed in the preview.
+1. Use the latest prepared XML or CSV for the preview. Keep the original source intact. For a correction before approval, rebuild the file with all active decisions. Reuse the same previewId with replaceFile: true for the revised source. Follow section 2 for a new catalog or step 6 of section 3 for an update. If the original is unavailable, ask for it before reconstructing missing values. For a native Excel update, use the workbook and the sheet selection that you showed in the preview.
 2. Show the user the rows (all of them up to 30, else the first ones) with their sections, what is missing (no price…) and the currency (of the catalog, and of the workspace when it is another one). If the user corrects something, show the rows again.
 3. A new catalog from PDF: import_to_new_catalog with the name of the source and .xml as fileName (supplier-catalog.xml) and the whole XML in fileText. It changes nothing and gives a summary and a code. Show the summary with the rows and wait for a yes; then commit_import with the code starts the import at once.
 4. An update from PDF: match the rows with the catalog first, then make XML for the import with the key of the catalog and only the values that change. Use the disk or text path in section 4 of the import skill.
 
 ## A link from the user
 
-- A link to a file: download and read it first. For price imports, send the prepared XML in fileText or by the upload command. For CSV, Excel or XML updates, including changes to sections, pass fileUrl only if the file needs no edits and no prices are mapped. The service downloads it before confirmation. Keep previewId for the forecast. For other imports, pass links directly only for files without mapped prices.
+- A link to a file: download and read it first. For price imports, send the prepared XML in fileText or by the upload command. For CSV, Excel or XML updates, including changes to sections, pass fileUrl only if the file needs no edits and no prices are mapped. The service downloads it before confirmation. Keep previewId for the forecast. For a new catalog, use a direct link only for an unmodified file without mapped prices. The preview checks the type. Explain that the service fetches the current file at launch. A change of URL requires a revised preview of the same plan and a new yes.
 - If a PHP link returns an XML or YML feed, use an `.xml` filename and keep the original source URL.
 - Wait for a running download to finish. If it times out, tell the user that the file did not finish downloading in time and offer to use the file as an attachment.
 - For a page or site, read the pages and prepare XML for prices or sections, or CSV for other flat data. Send the prepared file as described in section 4 of the import skill.
