@@ -14,13 +14,36 @@ For an update when the keys of the file are not exact, the source is a PDF or a 
 5. Before preview_import tell the user in simple words: which products change and from what to what (all of them for a short file, examples for a long one); how many rows matched by the exact key, by likeness (confirmed, not confirmed), how many are new, how many are skipped and why, the duplicates inside the file, the products of the catalog that are not in the file; and the problems of the file with an offer ("rows 384–400 have no currency, the others look like USD: apply USD?"), never an error text. Give the user the CSV of the pairs (the row of the file, the product, how it was matched, what was decided, and the number of the question: the same for the products of one question). Count source rows for the matching report. Send matchReport for each forecast and for a full preview that changes sections. Count rows in the original selection before filtering or expanding them. If the key or selection changes, redo the comparison. Also list every row used for several products and every key repeated in the file, with the difference or chosen row and whether the user confirmed it.
 6. Prepare the import file. Keep the original Excel when the selected sheets and range contain exactly the agreed rows and keys. If selection cannot express the plan, prepare an Excel file that preserves the layout or use XML for section paths. Use XML with field currencies for prices, XML for a PDF, and CSV for other flat data. Use current catalog key values and only the values that change. The service skips rows whose key matches several catalog products. Even if the user approves several products for one row, prepare a separate entry with a unique key for each approved product. If this is impossible, skip the row and explain why. Distinguish these cases from repeated rows in the source file. Get separate approval for the final preview before writing. Before asking to add new products, verify the mapping of their names to the catalog column with the name role. Leave out unnamed new rows, report them as skipped, and ask about adding only the eligible rows (addNew). Never make up a value. Omit a missing price from the XML.
 
+## Forecast mapping
+
+Use the source key from setup for the current file and the destination field ID from the catalog. For example, if the XML source key is `param[col-sku]` and the catalog's SKU field ID is `sku`, include the key alongside the value being updated:
+
+```json
+{
+  "keyFieldId": "sku",
+  "mapping": [
+    {"column": "param[col-sku]", "fieldId": "sku"},
+    {"column": "param[col-stock]", "fieldId": "stock"}
+  ]
+}
+```
+
 ## matchReport
 
 Every number of the side of the file is counted in rows of the file of the user, not in products of the catalog and not in rows of the prepared import file. Each row of the file of the user is in exactly one of exact, fuzzyConfirmed, fuzzySkipped, newRows, skippedRows, so they add up to sourceRows. Count unmatched rows eligible to add in newRows and rows that cannot be added for lack of a name in skippedRows. catalogOnly is counted in products of the catalog.
 
 Example: the file of the user has 234 rows with a product; 150 have the key of a product (one of them gives its value to three products, 60 do not change the value: all count), 8 were matched by likeness and confirmed, 10 look alike and are not decided, 22 have no product in the catalog, 44 have no value or are discontinued: sourceRows 234, exact 150, fuzzyConfirmed 8, fuzzySkipped 10, newRows 22, skippedRows 44.
 
-For every file forecast include `matchReport.exclusions` if fuzzySkipped or skippedRows is positive. Give one entry per excluded source row. Use its original key or name for `row`, adding the sheet and row number to distinguish repeats. Set `group` to `fuzzySkipped` or `skippedRows` and give a short factual `reason` in the user's language. Omit the list or send [] if both counts are zero. A new row awaiting permission to add stays in newRows. Do not report it as an exclusion.
+For every file forecast include `matchReport.exclusions` if fuzzySkipped or skippedRows is positive. Give one entry per excluded source row. Each `row` label must be unique across both groups. Keep the original key or name. For repeats append the original row number and, for Excel, the sheet name. Preserve these labels when filtering, sorting or converting the file. Set `group` to `fuzzySkipped` or `skippedRows` and give a short factual `reason` in the user's language. Omit the list or send [] if both counts are zero. A new row awaiting permission to add stays in newRows. Do not report it as an exclusion.
+
+If the user skips both conflicting rows for D, record D once in `manyRowsOneKey` with `rows: 2` and the decision to skip both. Count two rows in `fuzzySkipped`. Include two exclusions even if their reasons match:
+
+```json
+[
+  {"row":"D (row 199)","group":"fuzzySkipped","reason":"Conflicting prices for D"},
+  {"row":"D (row 200)","group":"fuzzySkipped","reason":"Conflicting prices for D"}
+]
+```
 
 For example, original rows A, B, C, B? and X give this report if the user chose both A1 and A2 for A, B matches exactly, C is new, B? is ambiguous and X was excluded on request.
 
