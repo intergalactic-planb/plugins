@@ -29,6 +29,8 @@ Read [references/catalog-settings.md](references/catalog-settings.md) before cha
 3. Read the result: summary, done, notDone and released. Tell the user both what changed and what did not. Never retry an entire partially completed request.
 4. Read get_catalog again and verify names, currencies and roles. Report a mismatch instead of silently claiming success.
 
+For a supplier header change detected during an import, follow catalog-import's rename agreement and verification steps. Choosing a target does not authorize a rename. A rename does not authorize importing products.
+
 When fixing roles discovered after an import, retain catalog-import's separate yes before applying that correction; discovery of a missing role is not a request to change it.
 
 ## 3. Product prices, other values and moves

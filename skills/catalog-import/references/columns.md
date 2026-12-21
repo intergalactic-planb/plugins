@@ -24,6 +24,15 @@ After the import read the columns with get_catalog. If the price, the code or th
 - Start with the column with the vendorCode role. If the file has no such column, try the column with the name role and tell the user the match is by exact name.
 - Before writing, verify that the actual catalog key reaches only the approved products. If several products share a code or name, use an existing unique catalog key for each approved product. A shared key cannot update them. If no such key is usable, leave the row out and report why. See references/matching.md.
 
+## Changed supplier headers during an update
+
+- When the same column has a new supplier header, show the original header, the catalog name and why they match. Offer to keep the current name or rename the existing column, even if no product values need updating. Respect earlier decisions. Skip the offer if the names already agree.
+- If another column uses the proposed name, explain its purpose. Offer to keep the existing name or choose a free one. Wait for a decision. Never move, rename or overwrite another column to free a name. Compare actual catalog names, not currency labels added for display.
+- Ask only about the unresolved header choice first. Mapping a column does not authorize renaming it or starting an import. Explain before asking that a rename takes effect immediately across the catalog and will remain if the import is cancelled. If the user keeps the name, retain the field ID and name. "Keep the name and use that column" settles this choice only. Show the final plan and wait for separate import approval if product or section changes remain.
+- With explicit agreement, read get_catalog again. Check the target ID, current name, role, type and name availability. Stop if the situation changed. Send only fieldId and the agreed name for that column in update_catalog. Keep the role, currency and section assignments.
+- Read get_catalog and get_catalog_snapshot again. Verify the column count, target ID, agreed name, type, role and product values by key. If the result is uncertain, check the current state before any retry. Stop and explain unresolved or unexpected differences. Never undo a rename on import cancellation.
+- Return to the update revision steps. A rename never approves an import. Never use an earlier confirmation. These steps do not change the agreed final naming of temporary price columns in a new catalog.
+
 ## The currency of a new catalog
 
 - The file clearly states one currency (€, EUR, $, £, a currency word… at the prices or in the header): give it as "currency".
