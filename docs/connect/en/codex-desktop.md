@@ -1,42 +1,49 @@
-# ChatGPT app
+# Connect to Codex in the ChatGPT app
 
-For the desktop ChatGPT app: the **Codex** and **ChatGPT** tabs.
+The Quotalogic plugin adds skills and connects Codex to your company’s data.
 
-## Install
+## Personal setup
 
-1. In the side menu of the app, open **Plugins**.
-2. Click **Add**, then **Add marketplace**.
-3. In the **Source** field enter `intergalactic-planb/plugins`. Leave **Git ref** and **Sparse paths** empty. Click **Add marketplace**.
-4. On the **Personal** tab, in the **Quotalogic Plugins** section, click **+** to the right of `quotalogic`.
+### Install the Quotalogic plugin
 
-## Sign in to Quotalogic
+1. Open the ChatGPT desktop app.
+2. Select **Plugins** in the sidebar.
+3. Click **Add**, then **Add marketplace**.
+4. Enter `intergalactic-planb/plugins` in **Source**.
+5. Leave **Git ref** and **Sparse paths** empty.
+6. Click **Add marketplace**.
+7. On the **Personal** tab, find **Quotalogic Plugins**.
+8. Click **+** next to `quotalogic`.
+9. On the page that opens, sign in with your Quotalogic account.
+10. Check the company name and confirm access.
+11. Wait for the “Quotalogic plugin installed” message.
+12. Start a new conversation on the **Codex** tab and send “Show my catalogs”.
+13. Check that Codex lists your company’s catalogs.
 
-1. After **+** the Quotalogic sign-in page opens. Sign in, check the company and confirm.
-2. The app returns to the plugin list and shows "Quotalogic plugin installed".
-3. Click **Try now** or open the **Codex** or **ChatGPT** tab and ask: "Show my catalogs". A list of your catalogs appears.
-
-## Turn off and remove
-
-1. Open the Quotalogic card in **Plugins** and click **Remove**.
-2. To remove the marketplace too: **Plugins**, the **Store** tab, remove `Quotalogic Plugins`.
-
-## Set up Quotalogic for a ChatGPT workspace
-
-If a member sees the Quotalogic skills but ChatGPT cannot read their catalogs, give them access to the separate **Quotalogic MCP** connection.
+## Workspace setup
 
 ### For workspace admins
 
-1. If the workspace does not have the plugin yet, open **Admin Console → Plugins → Add → Import marketplace**. Set **Source** to `https://github.com/intergalactic-planb/plugins`, leave **Path** empty, and set **Branch, tag, or commit** to `main`. Authorize GitHub access if prompted.
-2. In **Admin Console → Plugins**, open **Quotalogic**. Choose **Available** to let members install it or **Installed** to install it automatically.
-3. If **Quotalogic MCP** is missing, switch to the organization workspace in your browser and open **Plugins → + → Add custom MCP server**. Use `Quotalogic MCP` as the name, `https://mcp-staging.quotalogic.io` as the staging URL, and **OAuth** for authentication. Select **Create as a plugin** and check that ChatGPT found the tools. If a staging connection already exists, update its URL or recreate the connection and sign in again.
-4. In **Admin Console → Plugins**, open **Quotalogic MCP** and set its **Installation policy** for the same members. With **Enterprise/Edu**, you can grant access by role. With **Business**, the installation policy applies to the whole workspace.
+1. Open **Admin Console** and select your workspace.
+2. Open **Plugins → Add → Import marketplace**.
+3. Enter `https://github.com/intergalactic-planb/plugins` in **Source**.
+4. Leave **Path** empty.
+5. Enter `main` in **Branch, tag, or commit**.
+6. Authorize access to the GitHub repository and complete the import.
+7. In **Admin Console → Plugins**, open the **Quotalogic** card.
+8. Under **Installation policy**, select **Available** so members can install the plugin from the workspace tab.
 
 ### For workspace members
 
-1. Switch to the organization workspace. In **Plugins**, open the workspace tab and install **Quotalogic** if it is not already installed.
-2. Open **Quotalogic MCP**, select **Connect**, and sign in with your Quotalogic account. Review the company in Quotalogic and confirm access.
-3. Start a new chat, select **Quotalogic MCP** using `@`, and ask “Show my catalogs”. The connection works when ChatGPT returns catalogs from your company.
+#### Install the Quotalogic plugin
 
-If the skills package is marked **Desktop only**, use that package in the desktop app. The separate **Quotalogic MCP** connection can provide catalog access in the browser.
-
-[Import a marketplace](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github) · [Connect MCP in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+1. Open the ChatGPT desktop app.
+2. Open the profile menu and select your organization’s workspace.
+3. Open **Plugins** in the sidebar.
+4. Select the tab with your organization’s name.
+5. Open the **Quotalogic** card and click **Install**.
+6. On the page that opens, sign in with your Quotalogic account.
+7. Check the company name and confirm access.
+8. Wait for the “Quotalogic plugin installed” message.
+9. Start a new conversation on the **Codex** tab and send “Show my catalogs”.
+10. Check that Codex lists your company’s catalogs.

@@ -11,13 +11,13 @@ Skills that help the agent work with your Quotalogic catalogs and commercial pro
 
 ## Before you install
 
-The plugin brings both the skills and the Quotalogic connection (`.mcp.json`, the staging server for now). After install, sign in once:
+In Codex and Claude, Quotalogic **Plugin** includes the MCP connection. In ChatGPT chat, connect Quotalogic **MCP** separately. This repository uses the staging server.
 
 - Claude app, **Code** tab: type only `/mcp`, then click **Connect** next to `quotalogic`.
 - Claude Code in a terminal: run `/mcp`, choose `plugin:quotalogic:quotalogic`, then **Authenticate**.
-- Codex: `codex mcp login quotalogic`.
+- [Codex desktop](docs/connect/en/codex-desktop.md) prompts you to sign in during installation. In the Codex CLI, run `codex mcp login quotalogic`.
 - Claude chat and Cowork: open the plugin's **Connectors** tab and connect it. On Team and Enterprise an Owner adds the connector for the organization first.
-- ChatGPT web in a managed workspace: connect the separately provided **Quotalogic MCP** app.
+- [ChatGPT chat](docs/connect/en/chatgpt-chat.md) requires both Quotalogic **Plugin** and Quotalogic **MCP**.
 
 If you already added the same server by hand, Claude Code keeps one copy, but Codex shows two. In Codex remove the manual one: `codex mcp remove <name>`, with its name from `codex mcp list` (not `quotalogic`).
 
@@ -25,7 +25,7 @@ Install from this GitHub repository; no GitHub account is needed.
 
 For Alice AI, Alice AI for Business, and Alice AI Pro for Business, follow the [Alice setup guide](docs/connect/en/alice-act.md).
 
-## Install in Codex and ChatGPT desktop
+## Install in the Codex CLI
 
 ```bash
 codex plugin marketplace add intergalactic-planb/plugins
@@ -35,23 +35,21 @@ codex plugin list --marketplace quotalogic-plugins
 
 Restart ChatGPT desktop or start a new Codex chat after installation.
 
-## Use in Codex and ChatGPT desktop Work
+## Use in Codex
 
 Type `$` and select a skill such as `$quotalogic:catalog-import`. On this surface, `@` searches files and previous chats; it does not invoke a skill.
 
 For an import check, make the agent show the column mapping and wait for a separate yes. After the import, ask it to read the created product and compare the stored values with the file. A known backend import bug can store a fractional price one cent lower (`19.99` as `19.98`) while reporting success with no warnings. Use a whole-number test price when checking only the plugin, or verify every fractional price until the backend is fixed.
 
-## Install in ChatGPT web
+## Connect to ChatGPT
 
-The GitHub marketplace provides the skills package. Workspace members also need access to **Quotalogic MCP** and must sign in with their own Quotalogic account to read catalogs. See the [setup steps for admins and members](docs/connect/en/codex-desktop.md#set-up-quotalogic-for-a-chatgpt-workspace).
+The GitHub marketplace provides the skills package. Workspace members also need access to **Quotalogic MCP** and must sign in with their own Quotalogic account to read catalogs. The [ChatGPT guide](docs/connect/en/chatgpt-chat.md) covers workspace members, individual setup and admins.
 
 Test with a whole-number price, require a separate yes after the column mapping, and read the created product back after import. The check is complete only when both the skill and Quotalogic MCP tools are available. A loaded skill with missing tools proves only that the GitHub package was imported.
 
 If **Admin → Plugins** is unavailable, a workspace admin must perform the import. This GitHub marketplace is not a public-directory release and cannot currently be self-installed in an ordinary web account. A **Desktop only** plugin cannot run on the web.
 
 Workspace marketplaces sync daily. Admins can request an immediate update under **Admin → Plugins → Marketplaces → Sync now**; start a new chat afterward. Deleting the marketplace removes every plugin imported from it, but does not disconnect a separately installed MCP app.
-
-See OpenAI's [plugin guide](https://learn.chatgpt.com/docs/plugins) and [GitHub marketplace import guide](https://learn.chatgpt.com/docs/enterprise/plugin-management).
 
 ## Install in Claude Code
 

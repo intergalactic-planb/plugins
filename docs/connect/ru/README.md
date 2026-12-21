@@ -10,7 +10,8 @@
 
 ## Codex и ChatGPT
 
-- [Приложение ChatGPT](codex-desktop.md): вкладки **Codex** и **ChatGPT**.
+- [Чат в приложении ChatGPT](chatgpt-chat.md).
+- [Codex в приложении ChatGPT](codex-desktop.md).
 - [Codex в терминале](codex-terminal.md).
 
 ## Алиса AI
