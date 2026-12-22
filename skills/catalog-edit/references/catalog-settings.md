@@ -6,6 +6,7 @@ Use get_catalog immediately before preparing settings changes. update_catalog ac
 
 - Catalog: name, short description and full description. An empty description clears it; never send an empty value unless the user asks to clear it. Catalog currency is not editable here.
 - Section: its name, using its id from this catalog. The root is the catalog itself; rename it through the catalog's name.
+- Before deletion, show the distinction returned by the preview for each same-name neighbor. A number alone does not establish a difference. If values could not be checked, never infer emptiness from a sample. Explain a refusal and stop. For visibility show the available evidence even if it only says that the values match.
 - Column: its name throughout the catalog, currency for a money column, and role. Money columns can share a name across different currencies only. Text columns can already have the same name. Keep them separate and preserve their names. Renaming changes neither type nor values.
 
 ## Sharing a text name
