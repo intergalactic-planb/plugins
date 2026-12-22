@@ -8,7 +8,9 @@ For a whole catalog, list_products must visit the root and every section, nested
 
 ## Write values
 
-Use column names exactly as the current get_catalog, list_products or get_product returns them. Duplicate names may be distinguished by a numbered suffix; never guess an id from a name.
+Use the exact current get_catalog labels as value keys in create_products and preview_update_products. For example, use "Title (1)" or "Title (2)" even if the section shows only one. Never send the shared name or renumber a subset. A literal "Title (2)" can make the generated labels skip that number. Keep currency labels intact too.
+
+Verify the role and old value on the requested product. Check that the preview names the intended column and shows the correct old value. If a label or ID has changed, read the columns and products again before preparing a new preview. After writing, check the chosen value and the neighboring column. Never substitute a visible neighbor for an unavailable field.
 
 - Money and numbers are real values. Supply 319.9 for 319.90; no storage conversion.
 - Text can be cleared with null, only when requested. Money and numbers cannot be cleared. To set a value to zero on request, send 0. An empty string can also write zero, so leave unrequested values out.

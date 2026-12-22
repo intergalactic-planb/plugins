@@ -6,7 +6,15 @@ Use get_catalog immediately before preparing settings changes. update_catalog ac
 
 - Catalog: name, short description and full description. An empty description clears it; never send an empty value unless the user asks to clear it. Catalog currency is not editable here.
 - Section: its name, using its id from this catalog. The root is the catalog itself; rename it through the catalog's name.
-- Column: its name throughout the catalog, currency for a money column, and role. Two columns can have the same name only if both are money columns in different currencies (the same price in another currency); other tools show such a column as "Price (USD)". Renaming changes neither type nor values.
+- Column: its name throughout the catalog, currency for a money column, and role. Money columns can share a name across different currencies only. Text columns can already have the same name. Keep them separate and preserve their names. Renaming changes neither type nor values.
+
+## Sharing a text name
+
+- For a taken name, explain which column already uses it. Offer to keep the current name or choose a free name. Never rename another column to free the name.
+- Only if the user explicitly wants the same name, show the target and all existing holders by current labels and roles or product examples. Explain that matching by name alone will be ambiguous. Confirm exactly which column should join them. All must be editable text columns.
+- Read get_catalog again. If the target or the set of holders changed, stop and review the changed choice. A label like "Title (2)" can be literal. Never infer holders by stripping numbers. If you cannot verify the set, stop.
+- Call update_catalog with catalogId and one entry in fields. Include only fieldId, name and sameNameFieldIds in that entry. List every other agreed holder ID exactly once. Exclude the target. Omit the list for ordinary changes. Never retry a refusal by adding newly discovered IDs without agreement.
+- After a rename, verify all affected labels, roles and values by ID again. If the result is uncertain, read the current state before any retry.
 
 ## Roles
 
